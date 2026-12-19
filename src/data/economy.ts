@@ -2,6 +2,10 @@
 // Verified against src/content/guides/{jobs,logistics,survival,food}/*.md
 
 export const PLAYER_MAX_CARRY_KG = 30;
+/** Max base carry weight via Character Level / Run Quest (Patch 1.3.3 -> 34kg, Patch 1.5.3 -> 38kg) */
+export const PLAYER_QUEST_MAX_CARRY_KG = 38;
+/** Max additive bonus from Extra Backpack (+2kg + +4kg, Patch 1.4.30) */
+export const EXTRA_BACKPACK_MAX_BONUS_KG = 6;
 export const TRADING_BUFFER_KG = 10;
 export const PLAYER_SAFE_CARRY_KG = PLAYER_MAX_CARRY_KG - TRADING_BUFFER_KG; // 20 kg safe carry
 
@@ -14,8 +18,8 @@ export const SURVIVAL_RATES = {
   BRAIN_PASSIVE_PCT_PER_MIN: 0.42,
   /** Standard processing duration per piece (seconds) */
   PROCESS_SEC_PER_PIECE: 5,
-  /** Speed buff multiplier (+25% faster processing/packing) */
-  SPEED_BUFF_MULTIPLIER: 0.75,
+  /** Foreman Whistle speed buff multiplier (+50% faster processing/packing, buffed from 25% in Patch 1.4.5) */
+  SPEED_BUFF_MULTIPLIER: 0.5,
   /** Guide HUD amber indicator threshold (no in-game warning before 100%) */
   BRAIN_CAUTION_GUIDE_PCT: 50,
   /** Guide HUD red indicator threshold (no in-game warning before 100%) */
@@ -28,12 +32,12 @@ export const SURVIVAL_RATES = {
   HUNGER_DROP_PCT_PER_MIN_DISPLAY: 0.72,
   /** In-game HUD turns red below this percentage (~27 min remaining) */
   HUNGER_RED_ZONE_PCT: 20,
-  /** Health HP drain per second once hunger or thirst hits 0% */
+  /** Health HP drain per second once hunger hits 0% (game has hunger bar only, no thirst) */
   STARVATION_HP_DRAIN_PER_SEC: 1,
 } as const;
 
 export interface VehicleTier {
-  id: '60kg' | '120kg' | '150kg';
+  id: '60kg' | '120kg' | '150kg' | '300kg';
   trunkKg: number;
   label: string;
   shortLabel: string;
@@ -65,6 +69,14 @@ export const VEHICLE_TIERS: readonly VehicleTier[] = [
     shortLabel: 'รถ 150 โล',
     safeTotalKg: 150 + PLAYER_SAFE_CARRY_KG,
     guideUrl: '/guides/logistics/vehicle-150kg',
+  },
+  {
+    id: '300kg',
+    trunkKg: 300,
+    label: 'รถบรรทุก 300 กก. (Overland)',
+    shortLabel: 'รถ 300 โล',
+    safeTotalKg: 300 + PLAYER_SAFE_CARRY_KG,
+    guideUrl: '/guides/logistics/vehicle-300kg',
   },
 ] as const;
 
@@ -127,7 +139,7 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
     toolBreakChancePct: 2,
     rawWeightKg: 0.5,
     packedWeightKg: 1.0,
-    gatherSec: 10,
+    gatherSec: 9,
     processSec: 5,
     packSec: 5,
     ecoPricesRD: { raw: 99, processed: 171, packed: 479 },
@@ -138,8 +150,8 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
         num: '01',
         name: 'จุดตัดไม้ดิบ (Paleto Forest)',
         en: 'HARVEST RAW WOOD',
-        desc: 'ขับขึ้นเหนือสุดที่ป่าสน Paleto Forest ใช้ขวาน (200 RD / โอกาสพัง 2%) กดตัดท่อนไม้ 10 วิ/ชิ้น ได้ไม้ดิบ 0.50 กก.',
-        timeSec: 10,
+        desc: 'ขับขึ้นเหนือสุดที่ป่าสน Paleto Forest กดย้ายเวิร์ล [L] ก่อนเริ่มงาน (Patch 1.5.15) ใช้ขวาน (200 RD / พัง 2%) ตัด 9 วิ/ชิ้น (ลด -1 วิ Patch 1.4.31) ได้ไม้ดิบ 0.50 กก.',
+        timeSec: 9,
         zone: 'Paleto Forest',
         spotId: 'wood-farm',
         image: '/maps/spots/wood_farm.png',
@@ -187,7 +199,7 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
     toolBreakChancePct: 2,
     rawWeightKg: 0.5,
     packedWeightKg: null,
-    gatherSec: 10,
+    gatherSec: 9,
     processSec: 5,
     packSec: null,
     ecoPricesRD: { processed: 400 },
@@ -198,8 +210,8 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
         num: '01',
         name: 'เหมืองหิน Davis Quartz',
         en: 'QUARRY EXCAVATION',
-        desc: 'ขับไปเหมืองหิน Davis Quartz ใช้อีเตอร์ (200 RD / พัง 2%) ขุดก้อนหินดิบ 10 วิ/ก้อน (0.50 กก.)',
-        timeSec: 10,
+        desc: 'ขับไปเหมืองหิน Davis Quartz กดย้ายเวิร์ล [L] ก่อนเริ่มงาน (Patch 1.5.13) ใช้อีเตอร์ (200 RD / พัง 2%) ขุดก้อนหินดิบ 9 วิ/ก้อน (0.50 กก.)',
+        timeSec: 9,
         zone: 'Davis Quartz Quarry',
         spotId: 'mine-pit',
         image: '/maps/spots/mine_farm.png',
@@ -247,7 +259,7 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
     toolBreakChancePct: 2,
     rawWeightKg: 0.5,
     packedWeightKg: 1.0,
-    gatherSec: 10,
+    gatherSec: 9,
     processSec: 5,
     packSec: 5,
     ecoPricesRD: { raw: 77, processed: 134, packed: 368 },
@@ -258,8 +270,8 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
         num: '01',
         name: 'ทุ่งนาข้าว Grapeseed',
         en: 'HARVEST WHEAT',
-        desc: 'ขับไปทุ่งนา Grapeseed ใช้เคียวเกี่ยวข้าว (200 RD / พัง 2%) เกี่ยว 10 วิ/ชิ้น ได้รวงข้าวดิบ 0.50 กก.',
-        timeSec: 10,
+        desc: 'ขับไปทุ่งนา Grapeseed กดย้ายเวิร์ล [L] ก่อนเริ่มงาน (Patch 1.5.13) ใช้เคียวเกี่ยวข้าว (200 RD / พัง 2%) เกี่ยว 9 วิ/ชิ้น ได้รวงข้าวดิบ 0.50 กก.',
+        timeSec: 9,
         zone: 'Grapeseed Fields',
         spotId: 'wheat-farm',
         image: '/maps/spots/wheat_farm.png',
@@ -427,7 +439,7 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
     toolBreakChancePct: 2,
     rawWeightKg: 0.5,
     packedWeightKg: 1.0,
-    gatherSec: 8,
+    gatherSec: 7,
     processSec: 5,
     packSec: 5,
     ecoPricesRD: { raw: 88, processed: 155, packed: 424, hospital: 120 },
@@ -436,10 +448,10 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
     stages: [
       {
         num: '01',
-        name: 'ทุ่งดอกไม้ป่า Mount Gordo (ไวสุด 8 วิ)',
+        name: 'ทุ่งดอกไม้ป่า (ไวสุด 7 วิ)',
         en: 'PICK FLOWERS',
-        desc: 'เก็บไวที่สุดในเกมเพียง 8 วิ/ชิ้น (0.50 กก.) ด้วยกรรไกรตัดดอกไม้ (200 RD / พัง 2%)',
-        timeSec: 8,
+        desc: 'กดย้ายเวิร์ล [L] ก่อนเริ่มงาน (Patch 1.5.13) เก็บไวที่สุดในเกมเพียง 7 วิ/ชิ้น (ลด -1 วิ Patch 1.4.31) ด้วยกรรไกรตัดดอกไม้ (200 RD / พัง 2%)',
+        timeSec: 7,
         zone: 'Mount Gordo',
         spotId: 'flower-farm',
         image: '/maps/spots/flower_farm.png',
@@ -486,12 +498,12 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
     toolCostRD: null,
     toolBreakChancePct: null,
     rawWeightKg: 0.5,
-    packedWeightKg: 1.0,
+    packedWeightKg: 0.1,
     gatherSec: null,
     processSec: 5,
     packSec: null,
     ecoPricesRD: {},
-    p2pLabel: 'สูตร 5 Raw Crystal + 3 Copper Ingot = 1 Crystal Ingot',
+    p2pLabel: 'สูตร 5 Raw Crystal + 3 Copper Ingot = 1 Crystal Ingot (0.1 กก.)',
     guideUrl: '/guides/jobs/crystal',
     stages: [
       {
@@ -526,9 +538,9 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
       },
       {
         num: '04',
-        name: 'แปรรูป Crystal Ingot (1.00 กก.)',
+        name: 'แปรรูป Crystal Ingot (0.10 กก.)',
         en: 'CRAFT CRYSTAL INGOT',
-        desc: 'ผสม 5 Raw Crystal + 3 Copper Ingot ➔ 1 Crystal Ingot สำเร็จรูปสำหรับสายคราฟต์อาวุธ/อัพเกรดระดับสูง',
+        desc: 'ผสม 5 Raw Crystal + 3 Copper Ingot ➔ 1 Crystal Ingot (น้ำหนัก 0.1 กก. — Patch 1.3.1) สำเร็จรูปสำหรับสายคราฟต์อาวุธ/อัพเกรดระดับสูง',
         timeSec: 5,
         zone: 'Crystal Processor',
         spotId: 'crystal-pro',
@@ -568,7 +580,7 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
         num: '02',
         name: 'Shave Doner & ประกอบ Kebab / Pita',
         en: 'SHAVE DONER & ASSEMBLE',
-        desc: 'หยิบแป้ง ➔ เฉือนเนื้อ (SHAVE DONER) ➔ ประกอบเป็น Kebab (0.30 กก. ส่ง NPC) หรือ Pita (กินเองลดหิว 50% ลดเครียด -10)',
+        desc: 'หยิบแป้ง ➔ เฉือนเนื้อ (SHAVE DONER) ➔ ประกอบเป็น Kebab หรือ Pita (0.30 กก. ทั้งคู่ส่ง NPC ได้ และกินเองลดหิว 50% / ลดเครียด -10 กินบนรถได้)',
         timeSec: 5,
         zone: 'Vespucci Kitchen',
         spotId: 'kitchen-vespucci',
@@ -578,7 +590,7 @@ export const WHITE_JOBS: readonly WhiteJobSpec[] = [
         num: '03',
         name: 'เปิดแอปรันแมน กดโหมด Runner Mode',
         en: 'ACCEPT RUNMAN ORDER',
-        desc: 'เตรียม Kebab ให้พร้อมในตัว กดเปิดแอปรันแมนแล้วรอรับออเดอร์ลูกค้า NPC รอบละ 2–4 ชิ้น',
+        desc: 'เตรียม Kebab และ Pita ให้พร้อมในตัว กดเปิดแอปรันแมนแล้วรอรับออเดอร์ลูกค้า NPC สุ่มรับ Kebab หรือ Pita รอบละ 2–4 ชิ้น',
         timeSec: 0,
         zone: 'Mirror Park Kitchen',
         spotId: 'kitchen-mirror',

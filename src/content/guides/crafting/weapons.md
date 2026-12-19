@@ -1,17 +1,39 @@
 ---
-title: "โต๊ะคราฟต์ & ดาเมจอาวุธ (Patch 1.3.0)"
-description: "สถิติ ดาเมจ อาวุธเลเวล 1 ทั้ง 5 ชนิด: Machete, Knife, Dagger, Knuckle, Poolcue และสูตรคราฟต์ที่โต๊ะผลิต"
+title: "โต๊ะคราฟต์ & ดาเมจอาวุธ (Lv.1 & Lv.2 — Patch 1.5.0)"
+description: "สถิติ ดาเมจ อาวุธประชิด Lv.1 และ Lv.2 ทั้ง 5 ชนิด: Machete, Knife, Dagger, Knuckle, Poolcue พร้อมสูตรคราฟต์ กติกา Blueprint ไม่ถูกหัก และระบบ Block Attack"
 category: "crafting"
 categoryName: "คราฟต์อาวุธ"
 order: 1
 icon: "🗡️"
-badge: "PATCH 1.3.0"
-updatedAt: "09 ตุลาคม 2026"
+badge: "PATCH 1.5.0"
+status: "ready"
+updatedAt: "2026-12-19"
 ---
 
-## 🗡️ อัปเดตอาวุธใหม่ลงโต๊ะคราฟต์ (Patch 1.3.0)
+## 🗡️ ระบบอาวุธประชิด Lv.1 & Lv.2 (Patch 1.3.0 – 1.5.0)
 
-ในอัปเดตแพตช์ 1.3.0 เซิร์ฟเวอร์ RUN TOWN ได้เปิดตัวอาวุธประชิดใหม่ 5 ชนิด พร้อมระบบพิมพ์เขียว (Blueprint) และแกนคอร์คราฟต์ (Impact Core / Edge Core)
+เซิร์ฟเวอร์ RUN TOWN ใช้ระบบอาวุธประชิด 5 สายหลักตั้งแต่ **อาวุธเบส → Lv.1 → Lv.2** โดยใช้พิมพ์เขียว (Blueprint) และแกนคอร์ (`Impact Core` / `Edge Core`) ในการขึ้นรูป
+
+> [!IMPORTANT]
+> **กฎสำคัญของระบบคราฟต์และคอมแบตอาวุธ:**
+> * **คราฟต์อาวุธไม่หัก Blueprint (Patch 1.0.9):** พิมพ์เขียวจะยังคงอยู่ในกระเป๋าเมื่อคราฟต์อาวุธสำเร็จ ไม่สูญหาย
+> * **แสดงค่า Damage ในกระเป๋า (Patch 1.4.4):** สามารถตรวจดูตัวเลขดาเมจของอาวุธแต่ละชิ้นได้โดยตรงในหน้าต่าง Inventory
+> * **ระบบ Block Attack (Patch 1.3.5):** รองรับการตั้งการ์ดป้องกันการโจมตีประชิดในไฟต์
+> * **ตั้งค่าเอฟเฟกต์การตี (Patch 1.4.30):** ปรับ **Hit Particles** ได้ 3 ระดับ (`ทุกคนที่อยู่ใกล้` / `ตัวเองและคนที่ตีเรา` / `เฉพาะของตัวเอง`) และเปิด/ปิด **Weapon Trails** (เอฟเฟกต์แสงเหวี่ยงอาวุธ) ได้ตามต้องการ
+
+---
+
+## 🔥 ตารางอาวุธระดับสูงสุด Lv.2 & Blueprint Lv.2 (Patch 1.5.0)
+
+อัปเดต Patch 1.5.0 เพิ่มอาวุธประชิด **Lv.2 ทั้ง 5 ชนิด** พร้อม **Blueprint Lv.2 ทั้ง 4 ชนิด** ลงโต๊ะคราฟต์แล้ว:
+
+| อาวุธ (Weapon Lv.2) | ดาเมจ Lv.2 | เทียบกับ Lv.1 | พิมพ์เขียวที่เพิ่มลงโต๊ะคราฟต์ | สถานะสูตรวัตถุดิบ |
+| :--- | :---: | :---: | :--- | :--- |
+| **🗡️ Machete Lv.2** | **26** | +8 (จาก 18) | `Blueprint Machete Lv.2` | *รอตรวจจำนวนวัตถุดิบจริงในเกม* |
+| **🔪 Knife Lv.2** | **24** | +8 (จาก 16) | `Blueprint Knife Lv.2` | *รอตรวจจำนวนวัตถุดิบจริงในเกม* |
+| **🗡️ Dagger Lv.2** | **24** | +8 (จาก 16) | ใช้สาย `Blueprint Knife Lv.2` | *รอตรวจจำนวนวัตถุดิบจริงในเกม* |
+| **🎱 Poolcue Lv.2** | **16** | +4 (จาก 12) | `Blueprint Poolcue Lv.2` | *รอตรวจจำนวนวัตถุดิบจริงในเกม* |
+| **🥊 Knuckle Lv.2** | **16** | +2 (จาก 14) | `Blueprint Knuckle Lv.2` | *รอตรวจจำนวนวัตถุดิบจริงในเกม* |
 
 ---
 
@@ -21,7 +43,7 @@ updatedAt: "09 ตุลาคม 2026"
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: |
 | <img src="/items/icons/transparent/machete_lv1.png" width="44" height="44" style="border-radius: 8px; background: rgba(0,0,0,0.4);" decoding="async" /> | **🗡️ Machete Lv.1** | **18** | **100%** | Blueprint Machete Lv1 + Edge Core x100 + Crystal x100 | Bottle x1 | $250,000 |
 | <img src="/items/icons/transparent/knife_lv1.png" width="44" height="44" style="border-radius: 8px; background: rgba(0,0,0,0.4);" decoding="async" /> | **🔪 Knife Lv.1** | **16** | **100%** | Blueprint Knife Lv1 + Bottle x1 + Edge Core x100 + Crystal x100 | Bottle x1 | $350,000 |
-| <img src="/items/icons/transparent/dagger_lv1.png" width="44" height="44" style="border-radius: 8px; background: rgba(0,0,0,0.4);" decoding="async" /> | **🗡️ Dagger Lv.1** | **16** | **100%** | Blueprint Knife Lv1 + Bottle x1 + Impact Core x100 + Crystal x100 | Bottle x1 | $350,000 |
+| <img src="/items/icons/transparent/dagger_lv1.png" width="44" height="44" style="border-radius: 8px; background: rgba(0,0,0,0.4);" decoding="async" /> | **🗡️ Dagger Lv.1** | **16** | **100%** | Blueprint Knife Lv1 + Bottle x1 + **Edge Core x100** *(แก้ใน 1.5.0)* + Crystal x100 | Bottle x1 | $350,000 |
 | <img src="/items/icons/transparent/knuckle_lv1.png" width="44" height="44" style="border-radius: 8px; background: rgba(0,0,0,0.4);" decoding="async" /> | **🥊 Knuckle Lv.1** | **14** | **100%** | Blueprint Knuckle Lv1 + Impact Core x75 + Crystal x100 | *ไม่ต้องใช้* | $250,000 |
 | <img src="/items/icons/transparent/poolcue_lv1.png" width="44" height="44" style="border-radius: 8px; background: rgba(0,0,0,0.4);" decoding="async" /> | **🎱 Poolcue Lv.1** | **12** | **100%** | Blueprint Pool Cue Lv1 + Impact Core x150 + Crystal x150 | Bat หรือ Golfclub x1 | $350,000 |
 
@@ -71,7 +93,7 @@ updatedAt: "09 ตุลาคม 2026"
 * **สูตรคราฟต์:**
   * 📜 Blueprint: Knife LV1 x 1
   * 🍾 Bottle (ขวดแตก) x 1
-  * 💥 Impact Core x 100
+  * 🩸 **Edge Core x 100** *(แก้ไขจาก Impact Core → Edge Core ใน Patch 1.5.0)*
   * 💎 Crystal Ingot x 100
   * 💵 ค่าเงิน: 350,000 RD
 

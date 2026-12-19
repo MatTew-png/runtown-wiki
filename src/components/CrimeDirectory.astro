@@ -4,59 +4,63 @@ import CyberIcon from './CyberIcon.astro';
 const crimes = [
   {
     id: 'store',
-    name: 'ปล้นร้านสะดวกซื้อ',
-    en: '24/7 STORE ROBBERY',
-    police: 2,
-    reward: '8,000 - 15,000 RD',
-    risk: 'MEDIUM',
-    riskColor: 'text-amber-400 bg-amber-400/10 border-amber-400/30',
-    penalty: 'จำคุก 15 นาที + ปรับ 3,000 RD',
-    equipment: ['อาวุธปืนพก หรือมีด', 'หน้ากากปิดหน้า', 'รถหลบหนีจอดติดเครื่อง'],
-    routes: ['ทางด่วน Del Perro Fwy มุ่งหน้าฝั่งตะวันตก', 'ซอยหลัง Strawberry Ave ตัดเข้าอุโมงค์'],
-    cooldown: 'ร้านเดิมปล้นซ้ำได้ทุก 30 นาที · เว้น 15 นาทีระหว่างการปล้น',
+    name: 'งัดร้านค้า 5vs5 (Store Robbery)',
+    en: 'STORE ROBBERY · 6 STORES GVG',
+    police: 'แยก World (5v5)',
+    reward: '12,000–18,000 เงินแดง + Diamond / AED / Painkiller / Cement x5',
+    risk: 'HIGH (GVG)',
+    riskColor: 'text-rose-400 bg-rose-500/10 border-rose-500/30',
+    penalty: 'Friendly Fire เปิด · ออกวง Playzone -30 HP/วิ · แพ้ชุบส่งกลับโลกปกติ',
+    equipment: ['Breaching Kit (งัดใน 5 นาที)', 'รายชื่อใน Headquarter หรือ Party (รวมไม่เกิน 7 คน/แก๊ง/ร้าน)', 'วิทยุสื่อสาร Radio [O]'],
+    routes: ['เปิดพร้อมกันสูงสุด 6 ร้าน (12:00–03:00 น.) · สมัครกับ NPC หน้าร้าน 5 นาที'],
+    cooldown: 'คูลดาวน์ 40 นาทีหลังจบร้าน · Active Slot ช่วง Dogtag War ห้ามเข้า',
     icon: 'store',
+    href: '/guides/gang/store-robbery',
   },
   {
     id: 'weed',
-    name: 'ปลูก & เก็บกัญชา',
-    en: 'WEED CULTIVATION',
-    police: 0,
-    reward: '120 - 180 RD / ชิ้น',
-    risk: 'LOW-MED',
-    riskColor: 'text-mint bg-mint/10 border-mint/30',
-    penalty: 'ริบของกลางทั้งหมดหากโดนตรวจค้น',
-    equipment: ['เมล็ดพันธุ์กัญชา', 'ปุ๋ยเร่งโต', 'รถกระบะบรรทุกท้าย'],
-    routes: ['สันเขา Mount Chiliad ทางเปลี่ยว', 'ทุ่งหญ้าทะเลทราย Grand Senora'],
-    cooldown: 'วงรอบการโต 20 นาที · ห้ามปลูกในระยะ 200 เมตรจาก Safe Zone',
+    name: 'กัญชาครบวงจร (High Harvest · Agent Contact · The Dealer)',
+    en: 'CANNABIS PIPELINE & DEALING',
+    police: '≥ 5 นาย (เก็บเมล็ด)',
+    reward: 'เกรด A 6,500–7,500 · B 4,000–5,500 · C 3,500–4,500 เงินแดง',
+    risk: 'MED-HIGH',
+    riskColor: 'text-amber-400 bg-amber-400/10 border-amber-400/30',
+    penalty: 'ขาย The Dealer ล้มเหลวโดนล็อคขา 10 วิ (ไม่เสียของ) · ปลูกเกิน 5 นาทีหลังโตต้นเน่า',
+    equipment: ['อุปกรณ์ปลูกจาก Weed Shop ทะเลทราย + Quality Booster', 'สัญญาเช่าโกดัง Agent Contact (Weed Station 1)', 'Empty Baggie แพ็ค 3:1'],
+    routes: ['เก็บเมล็ด 6 จุดในเมือง (หมุนทุก 30 นาที) · ส่งขาย The Dealer 25 จุดพร้อมกัน'],
+    cooldown: 'งัดเมล็ด 45 วิ (CD 30 นาที/คน) · ปลูก 3 กระถาง/คน (10–12 นาที) · โกดังรีเซ็ตทุกวันจันทร์ 18:00',
     icon: 'package',
-  },
-  {
-    id: 'drug_run',
-    name: 'ส่งยาข้ามโซน',
-    en: 'CROSS-ZONE DRUG RUN',
-    police: 3,
-    reward: '25,000 - 40,000 RD',
-    risk: 'HIGH',
-    riskColor: 'text-danger bg-danger/10 border-danger/40',
-    penalty: 'จำคุก 25 นาที + ยึดยานพาหนะเข้าคลังหลวง',
-    equipment: ['มอเตอร์ไซค์วิบากความเร็วสูง', 'วิทยุสื่อสารเข้ารหัส', 'กระเป๋าเก็บกลิ่น'],
-    routes: ['เส้นเลียบชายหาด Chumash เลี่ยงด่านตรวจ', 'ท่อระบายน้ำคอนกรีต Los Santos River'],
-    cooldown: 'เว้นรอบ 45 นาที/คน · ตำรวจในเมืองต้องออนไลน์อย่างน้อย 3 นาย',
-    icon: 'siren',
+    href: '/guides/jobs/black',
   },
   {
     id: 'cement',
-    name: 'จกปูนไซต์ก่อสร้าง',
-    en: 'CEMENT HEIST',
-    police: 1,
-    reward: '4,500 - 6,000 RD / ถุง',
-    risk: 'LOW',
+    name: 'จกปูนไซต์ก่อสร้าง (Cement)',
+    en: 'CEMENT HEIST (+17 PILES)',
+    police: 'แจ้งเตือนตำรวจ',
+    reward: 'Cement ถุงปูน (วัตถุดิบคราฟต์ Weapon Box Set & Kryptonite)',
+    risk: 'MEDIUM',
     riskColor: 'text-cyan-300 bg-cyan-400/10 border-cyan-400/30',
-    penalty: 'ปรับ 1,500 RD ต่อถุง',
-    equipment: ['ถุงกระสอบหนา', 'พลั่วตัก', 'รถกระบะ 120 กก.'],
-    routes: ['ไซต์งานก่อสร้าง Pillbox Hill ตัดเข้าทางด่วนใต้ดิน'],
-    cooldown: 'รีเซ็ตจุดตักทุก 20 นาที',
+    penalty: 'เก็บได้เฉพาะคนกดไวสุด · ห้ามเก็บต่างระดับ · เสี่ยงตำรวจเข้าพื้นที่',
+    equipment: ['สุ่มปุ่มกดระหว่างเก็บ (45 วินาที)', 'รถหลบหนีคล่องตัว'],
+    routes: ['ไซต์ก่อสร้างทั่วเมือง + โซนขยายใหม่ +17 กองแถวคอกหมู (ย้ายกองแลนด์เขียวลงพื้นแล้ว)'],
+    cooldown: 'คูลดาวน์ต่อกอง 25–35 นาที · เปิดหลังเซิร์ฟ 15 นาที ถึงก่อนปิดเซิร์ฟ 15 นาที',
     icon: 'wrench',
+    href: '/guides/jobs/black',
+  },
+  {
+    id: 'jailbreak',
+    name: 'แหกคุก & สะเดาะกุญแจมือ (Jailbreak & Lockpick)',
+    en: 'PRISON BREAK · C4 BOMB · LOCKPICK',
+    police: 'แจ้งเตือนทันที',
+    reward: 'หลบหนีจากเรือนจำ / ปลดล็อคกุญแจมือช่วยเพื่อนร่วมแก๊ง',
+    risk: 'EXTREME',
+    riskColor: 'text-danger bg-danger/10 border-danger/40',
+    penalty: 'หลบหนีแล้ว GPS อัปเดตตำแหน่งให้ตำรวจทุก 5 วิ (ตัดด้วย GPS Cutoff · เวลาคุกยังนับต่อ)',
+    equipment: ['C4 Bomb (ผู้ช่วยภายนอก)', 'GPS Cutoff (ตัดสัญญาณติดตาม)', 'Lockpick (สะเดาะกุญแจมือ)'],
+    routes: ['ประตูเสา 1, 3, 5, 7, 9 (มินิเกม 4 Stage เปิดประตู 8 วิ) หรือระเบิด C4 เปิด 8 วิ'],
+    cooldown: 'C4 Bomb ระเบิดประตูเดิมซ้ำได้หลัง 10 วินาที · Lockpick ต้องให้คนโดนล็อคกดตอบรับ',
+    icon: 'siren',
+    href: '/guides/gang/jailbreak-and-lockpick',
   },
 ];
 ---
@@ -92,7 +96,7 @@ const crimes = [
                 </span>
                 <span class="text-xs font-mono text-textMuted flex items-center gap-1.5">
                   <CyberIcon name="siren" class="size-3.5 text-danger" />
-                  <span>ตำรวจต้องออนไลน์: <strong class="text-white">{c.police} นาย</strong></span>
+                  <span>เงื่อนไขตำรวจ: <strong class="text-white">{c.police}</strong></span>
                 </span>
               </div>
 
@@ -151,7 +155,7 @@ const crimes = [
             </div>
 
             <div class="pt-4 border-t border-lineSubtle">
-              <a href="/guides/jobs/black" tabindex="-1" class="text-xs font-mono font-bold text-danger hover:text-rose-300 flex items-center justify-between">
+              <a href={c.href} tabindex="-1" class="text-xs font-mono font-bold text-danger hover:text-rose-300 flex items-center justify-between">
                 <span>อ่านคู่มือเจาะลึกงานดำ</span>
                 <span>➔</span>
               </a>

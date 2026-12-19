@@ -2,29 +2,26 @@
 import CyberIcon from './CyberIcon.astro';
 
 const vehicles = [
-  { id: 'bati', name: 'Pegassi Bati 801', category: 40, capacity: 40, speed: 215, fuel: 'B', price: 15000, priceType: 'buy', badge: 'FASTEST SPEED', jobs: ['ดอกไม้', 'จี่เหล็ก'] },
-  { id: 'sanchez', name: 'Maibatsu Sanchez', category: 40, capacity: 40, speed: 160, fuel: 'A', price: 350, priceType: 'rent', badge: 'OFF-ROAD SCOUT', jobs: ['ดอกไม้'] },
-  { id: 'sultan', name: 'Karin Sultan', category: 60, capacity: 60, speed: 192, fuel: 'B', price: 35000, priceType: 'buy', badge: 'BEST ALL-ROUNDER', jobs: ['จี่เหล็ก', 'หมู'] },
-  { id: 'tailgater', name: 'Obey Tailgater', category: 60, capacity: 60, speed: 180, fuel: 'A', price: 28000, priceType: 'buy', badge: 'FUEL SAVER', jobs: ['จี่เหล็ก'] },
-  { id: 'rebel', name: 'Karin Rebel', category: 120, capacity: 120, speed: 155, fuel: 'B', price: 22000, priceType: 'buy', badge: 'PORK & WOOD PICK', jobs: ['หมู', 'ไม้'] },
-  { id: 'sadler', name: 'Vapid Sadler', category: 120, capacity: 120, speed: 150, fuel: 'C', price: 26000, priceType: 'buy', badge: 'HEAVY DUTY', jobs: ['ไม้', 'หมู'] },
-  { id: 'rumpo', name: 'Bravado Rumpo', category: 150, capacity: 150, speed: 140, fuel: 'C', price: 30000, priceType: 'buy', badge: 'MAX CARGO', jobs: ['ไม้', 'หมู', 'ดอกไม้'] },
-  { id: 'speedo', name: 'Vapid Speedo', category: 150, capacity: 150, speed: 135, fuel: 'B', price: 900, priceType: 'rent', badge: 'RENTAL VALUE', jobs: ['ไม้', 'หมู'] },
+  { id: 'fm_bison', name: 'FM Bison', category: 60, capacity: 60, classLabel: 'UTILITY', topSpeed: 'Standard', priceLabel: 'Utility Dealership', badge: '60 KG STARTER', jobs: ['ดอกไม้', 'ข้าว', 'หมู'] },
+  { id: 'gburrito', name: 'Gburrito (Utility / MC)', category: 60, capacity: 60, classLabel: 'UTILITY / MC', topSpeed: 'Standard', priceLabel: 'Utility Dealership', badge: '60 KG VAN', jobs: ['ดอกไม้', 'ข้าว', 'หมู'] },
+  { id: 'freecrawler', name: 'Freecrawler', category: 120, capacity: 120, classLabel: 'UTILITY 4x4', topSpeed: 'Off-Road', priceLabel: 'Utility Dealership', badge: '120 KG META', jobs: ['หมู', 'ไม้', 'แร่'] },
+  { id: 'surfer', name: 'Surfer', category: 120, capacity: 120, classLabel: 'UTILITY VAN', topSpeed: 'Standard', priceLabel: 'Utility Dealership', badge: '120 KG CARGO', jobs: ['หมู', 'ไม้', 'คริสตัล'] },
+  { id: 'kamacho', name: 'Kamacho', category: 150, capacity: 150, classLabel: 'UTILITY HEAVY', topSpeed: 'Off-Road', priceLabel: 'Utility Dealership', badge: '150 KG HEAVY', jobs: ['แร่', 'เหล็ก', 'ไม้'] },
+  { id: 'overland', name: 'Overland (fm_overland)', category: 300, capacity: 300, classLabel: 'INDUSTRIAL', topSpeed: 'Hauler Kit', priceLabel: 'Utility + Kit 500K', badge: '300 KG MAX', jobs: ['Auto Process', 'Steel Line', 'Dropbox'] },
+  { id: 'rapid_gt4', name: 'Rapid GT4 / Euros / Sentinel Classic', category: 900, capacity: 30, classLabel: 'SPORT', topSpeed: '210→220 km/h', priceLabel: 'Car Dealership', badge: 'SPORT (ECU+)', jobs: ['แข่งรถ', 'เดินทางไว'] },
+  { id: 'italigtb_furia', name: 'Italigtb / Furia', category: 900, capacity: 30, classLabel: 'SPORT / SUPER', topSpeed: 'ECU +10 km/h', priceLabel: 'Dealership / Spin', badge: 'SUPER & SPIN', jobs: ['สายซิ่ง', 'Car Spin'] },
+  { id: 'astron_minimus', name: 'Astron / Minimus (5 ที่นั่ง)', category: 900, capacity: 40, classLabel: '5-SEATER', topSpeed: 'Sport+ Spec', priceLabel: 'Car Spin (CR)', badge: '5-SEAT SPIN', jobs: ['แก๊ง 5 คน', 'Car Spin'] },
+  { id: 'agency_fleet', name: 'Italigto / Komoda / ISSI8 / ZR350', category: 900, capacity: 30, classLabel: 'AGENCY', topSpeed: '220→230 km/h', priceLabel: 'Agency / Exchange', badge: 'POLICE & EMS', jobs: ['หน่วยงาน', 'ไล่ล่า'] },
 ];
 
 const tabs = [
   { value: 0, label: 'ทั้งหมด (All)' },
-  { value: 40, label: 'มอเตอร์ไซค์ (40 kg)' },
-  { value: 60, label: 'รถเก๋ง/สปอร์ต (60 kg)' },
-  { value: 120, label: 'กระบะบรรทุก (120 kg)' },
-  { value: 150, label: 'รถตู้/เฮฟวี่ (150 kg)' },
+  { value: 60, label: 'ฟาร์ม 60 kg' },
+  { value: 120, label: 'ฟาร์ม 120 kg' },
+  { value: 150, label: 'ฟาร์ม 150 kg' },
+  { value: 300, label: 'Overland (300 kg)' },
+  { value: 900, label: 'Sport / Super / Agency' },
 ];
-
-const fuelColor: Record<string, string> = {
-  A: 'text-mint',
-  B: 'text-[#facc15]',
-  C: 'text-danger',
-};
 ---
 
 <section id="vehicles" class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 border-t border-line">
@@ -90,7 +87,7 @@ const fuelColor: Record<string, string> = {
                 <span class="rounded border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-amber-300">
                   {v.badge}
                 </span>
-                <span class="text-xs font-mono text-textMuted">{v.category} KG</span>
+                <span class="text-xs font-mono text-textMuted">{v.category === 900 ? v.classLabel : `${v.category} KG`}</span>
               </div>
 
               <h3 class="mt-3 text-lg font-display font-bold text-white">
@@ -103,29 +100,29 @@ const fuelColor: Record<string, string> = {
                     <CyberIcon name="package" class="size-3.5 text-mint" />
                     <span>TRUNK</span>
                   </span>
-                  <span class="text-white font-bold">{v.capacity} / 150 kg</span>
+                  <span class="text-white font-bold">{v.capacity} / 300 kg</span>
                 </div>
                 <div class="h-1.5 overflow-hidden rounded-full bg-slate-900 border border-lineSubtle">
                   <div
                     class="h-full rounded-full bg-gradient-to-r from-mint/60 to-mint"
-                    style={`width: ${(v.capacity / 150) * 100}%`}
+                    style={`width: ${Math.min(100, (v.capacity / 300) * 100)}%`}
                   ></div>
                 </div>
               </div>
 
               <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-lineSubtle pt-3 text-center font-mono">
                 <div>
-                  <dt class="text-[10px] text-textMuted">ความเร็ว</dt>
-                  <dd class="mt-0.5 text-xs font-bold text-white">{v.speed} km/h</dd>
+                  <dt class="text-[10px] text-textMuted">คลาส</dt>
+                  <dd class="mt-0.5 text-[11px] font-bold text-white">{v.classLabel}</dd>
                 </div>
                 <div>
-                  <dt class="text-[10px] text-textMuted">น้ำมัน</dt>
-                  <dd class={`mt-0.5 text-xs font-bold ${fuelColor[v.fuel]}`}>เกรด {v.fuel}</dd>
+                  <dt class="text-[10px] text-textMuted">สเปกเด่น</dt>
+                  <dd class="mt-0.5 text-[11px] font-bold text-mint">{v.topSpeed}</dd>
                 </div>
                 <div>
-                  <dt class="text-[10px] text-textMuted">{v.priceType === 'buy' ? 'ราคาซื้อ' : 'ค่าเช่า'}</dt>
-                  <dd class="mt-0.5 text-xs font-bold text-amber-300">
-                    {v.priceType === 'buy' ? `${v.price.toLocaleString()} RD` : `${v.price} RD/วัน`}
+                  <dt class="text-[10px] text-textMuted">แหล่งรับ</dt>
+                  <dd class="mt-0.5 text-[11px] font-bold text-amber-300">
+                    {v.priceLabel}
                   </dd>
                 </div>
               </dl>
@@ -158,7 +155,7 @@ const fuelColor: Record<string, string> = {
             โชว์รูมรถขนของ & ตารางเปรียบเทียบ
           </h3>
           <p class="text-xs sm:text-sm text-textSoft leading-relaxed font-sans">
-            ระบบโชว์รูมและตารางเปรียบเทียบสเปกรถขนของ (60, 120, 150 kg) อยู่ระหว่างรอข้อมูลรายชื่อรถจริงและราคาให้ตรงกับแพตช์ปัจจุบันของเซิร์ฟเวอร์
+            อัปเดตรายชื่อรุ่นรถจริงแล้ว (60, 120, 150, 300 kg Overland และหมวด Sport/Super/Agency) อยู่ระหว่างรอตรวจสอบราคาโชว์รูมล่าสุดก่อนเปิดโหมดเปรียบเทียบแบบเต็มรูปแบบ
           </p>
         </div>
         <div class="pt-2">
@@ -206,21 +203,23 @@ const fuelColor: Record<string, string> = {
     id: string;
     name: string;
     capacity: number;
-    speed: number;
-    fuel: string;
+    classLabel: string;
+    topSpeed: string;
     price: string;
     jobs: string[];
   }
 
   const vehiclesData: Record<string, VehicleSpec> = {
-    bati: { id: 'bati', name: 'Pegassi Bati 801', capacity: 40, speed: 215, fuel: 'B', price: '15,000 RD', jobs: ['ดอกไม้', 'จี่เหล็ก'] },
-    sanchez: { id: 'sanchez', name: 'Maibatsu Sanchez', capacity: 40, speed: 160, fuel: 'A', price: '350 RD/วัน', jobs: ['ดอกไม้'] },
-    sultan: { id: 'sultan', name: 'Karin Sultan', capacity: 60, speed: 192, fuel: 'B', price: '35,000 RD', jobs: ['จี่เหล็ก', 'หมู'] },
-    tailgater: { id: 'tailgater', name: 'Obey Tailgater', capacity: 60, speed: 180, fuel: 'A', price: '28,000 RD', jobs: ['จี่เหล็ก'] },
-    rebel: { id: 'rebel', name: 'Karin Rebel', capacity: 120, speed: 155, fuel: 'B', price: '22,000 RD', jobs: ['หมู', 'ไม้'] },
-    sadler: { id: 'sadler', name: 'Vapid Sadler', capacity: 120, speed: 150, fuel: 'C', price: '26,000 RD', jobs: ['ไม้', 'หมู'] },
-    rumpo: { id: 'rumpo', name: 'Bravado Rumpo', capacity: 150, speed: 140, fuel: 'C', price: '30,000 RD', jobs: ['ไม้', 'หมู', 'ดอกไม้'] },
-    speedo: { id: 'speedo', name: 'Vapid Speedo', capacity: 150, speed: 135, fuel: 'B', price: '900 RD/วัน', jobs: ['ไม้', 'หมู'] },
+    fm_bison: { id: 'fm_bison', name: 'FM Bison', capacity: 60, classLabel: 'Utility', topSpeed: 'Standard', price: 'Utility Dealership', jobs: ['ดอกไม้', 'ข้าว', 'หมู'] },
+    gburrito: { id: 'gburrito', name: 'Gburrito (Utility / MC)', capacity: 60, classLabel: 'Utility / MC', topSpeed: 'Standard', price: 'Utility Dealership', jobs: ['ดอกไม้', 'ข้าว', 'หมู'] },
+    freecrawler: { id: 'freecrawler', name: 'Freecrawler', capacity: 120, classLabel: 'Utility 4x4', topSpeed: 'Off-Road', price: 'Utility Dealership', jobs: ['หมู', 'ไม้', 'แร่'] },
+    surfer: { id: 'surfer', name: 'Surfer', capacity: 120, classLabel: 'Utility Van', topSpeed: 'Standard', price: 'Utility Dealership', jobs: ['หมู', 'ไม้', 'คริสตัล'] },
+    kamacho: { id: 'kamacho', name: 'Kamacho', capacity: 150, classLabel: 'Utility Heavy', topSpeed: 'Off-Road', price: 'Utility Dealership', jobs: ['แร่', 'เหล็ก', 'ไม้'] },
+    overland: { id: 'overland', name: 'Overland (fm_overland)', capacity: 300, classLabel: 'Industrial', topSpeed: 'Hauler Kit', price: 'Utility + Kit 500K', jobs: ['Auto Process', 'Steel Line', 'Dropbox'] },
+    rapid_gt4: { id: 'rapid_gt4', name: 'Rapid GT4 / Euros / Sentinel Classic', capacity: 30, classLabel: 'Sport', topSpeed: '210→220 km/h', price: 'Car Dealership', jobs: ['แข่งรถ', 'เดินทางไว'] },
+    italigtb_furia: { id: 'italigtb_furia', name: 'Italigtb / Furia', capacity: 30, classLabel: 'Sport / Super', topSpeed: 'ECU +10 km/h', price: 'Dealership / Spin', jobs: ['สายซิ่ง', 'Car Spin'] },
+    astron_minimus: { id: 'astron_minimus', name: 'Astron / Minimus (5 ที่นั่ง)', capacity: 40, classLabel: '5-Seater', topSpeed: 'Sport+ Spec', price: 'Car Spin (CR)', jobs: ['แก๊ง 5 คน', 'Car Spin'] },
+    agency_fleet: { id: 'agency_fleet', name: 'Italigto / Komoda / ISSI8 / ZR350', capacity: 30, classLabel: 'Agency', topSpeed: '220→230 km/h', price: 'Agency / Exchange', jobs: ['หน่วยงาน', 'ไล่ล่า'] },
   };
 
   let vehAbort: AbortController | null = null;
@@ -333,14 +332,14 @@ const fuelColor: Record<string, string> = {
           b.capacity >= a.capacity ? 'py-1.5 text-mint font-bold' : 'py-1.5 text-slate-300',
         ],
         [
-          'ความเร็วสูงสุด',
-          `${a.speed} km/h`,
-          a.speed >= b.speed ? 'py-1.5 text-mint font-bold' : 'py-1.5 text-slate-300',
-          `${b.speed} km/h`,
-          b.speed >= a.speed ? 'py-1.5 text-mint font-bold' : 'py-1.5 text-slate-300',
+          'สเปกเด่น',
+          a.topSpeed,
+          'py-1.5 text-mint font-bold',
+          b.topSpeed,
+          'py-1.5 text-mint font-bold',
         ],
-        ['เกรดน้ำมัน', `เกรด ${a.fuel}`, 'py-1.5 text-slate-300', `เกรด ${b.fuel}`, 'py-1.5 text-slate-300'],
-        ['ราคา', a.price, 'py-1.5 text-amber-300 font-bold', b.price, 'py-1.5 text-amber-300 font-bold'],
+        ['คลาส', a.classLabel, 'py-1.5 text-slate-300', b.classLabel, 'py-1.5 text-slate-300'],
+        ['แหล่งรับ', a.price, 'py-1.5 text-amber-300 font-bold', b.price, 'py-1.5 text-amber-300 font-bold'],
         ['งานที่แนะนำ', a.jobs.join(', '), 'py-1.5 text-slate-300', b.jobs.join(', '), 'py-1.5 text-slate-300'],
       ];
 

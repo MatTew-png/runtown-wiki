@@ -188,13 +188,39 @@ import CyberIcon from './CyberIcon.astro';
         <label class="flex items-center justify-between p-2 rounded-lg bg-card border border-lineSubtle cursor-pointer hover:border-mint/50 transition-colors">
           <div class="flex items-center gap-2">
             <input type="checkbox" id="chkEcu" class="tune-checkbox accent-mint size-4 rounded" data-cost="810000" />
-            <span class="text-xs font-mono text-slate-200">ECU Remap</span>
+            <span class="text-xs font-mono text-slate-200">ECU Remap (+10 km/h)</span>
           </div>
           <span class="text-[11px] font-mono text-danger font-bold">+$810,000</span>
         </label>
       </div>
+      <p id="ecuPrereqStatus" class="text-[10px] font-mono text-amber-300 leading-relaxed">
+        *เงื่อนไข ECU: ต้องติด Engine 4 + Trans 3 + Turbo ON (เฉพาะ Sport+ เท่านั้น)
+      </p>
     </div>
 
+  </div>
+
+  <!-- ECU Remap & Tuner Tablet Requirements Banner -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+    <div class="p-3.5 rounded-xl border border-amber-400/30 bg-amber-400/5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-bold text-amber-300">💻 เงื่อนไข ECU Remap (Sport+ เท่านั้น)</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-amber-400/15 text-amber-200 border border-amber-400/30">+10 KM/H</span>
+      </div>
+      <p class="text-[11px] text-textSoft leading-relaxed">
+        ต้องติด <strong class="text-white">Engine 4 + Trans 3 + Turbo ON</strong> ครบก่อน · รถ <span class="text-danger">Compact / Utility / Motorcycle</span> ติดไม่ได้ · เพดานความเร็ว: <strong class="text-mint">Sport 210→220</strong> / <strong class="text-cyan-300">Agency Sport 220→230 km/h</strong>
+      </p>
+    </div>
+
+    <div class="p-3.5 rounded-xl border border-cyan-400/30 bg-cyan-400/5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-bold text-cyan-300">📱 Tuner Tablet (กล่องจูน — Patch 1.4.41)</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-400/15 text-cyan-200 border border-cyan-400/30">60,000 IC</span>
+      </div>
+      <p class="text-[11px] text-textSoft leading-relaxed">
+        ซื้อจากหน่วยงานช่าง (<strong class="text-white">Mechanic Plaza</strong>) · ต้องมี ECU Remap, ดับเครื่อง + ซ่อมเต็ม 100%, คนขับเท่านั้น, ปรับ 6 ค่าให้ <strong class="text-mint">POINT = 0</strong> · ใช้ไม่ได้กับรถหน่วย <span class="text-danger">Sugoi / Growler</span>
+      </p>
+    </div>
   </div>
 
   <!-- Realtime Cost Summary Card & Progress Bar -->
@@ -313,6 +339,7 @@ import CyberIcon from './CyberIcon.astro';
     const dealVerdictBadge = document.getElementById('dealVerdictBadge');
     const dealDiffValue = document.getElementById('dealDiffValue');
     const dealNote = document.getElementById('dealNote');
+    const ecuPrereqStatus = document.getElementById('ecuPrereqStatus');
 
     const FULL_SPEC_TOTAL = 2767500;
 
@@ -328,6 +355,21 @@ import CyberIcon from './CyberIcon.astro';
       const armourVal = parseInt(selArmour?.selectedOptions[0]?.dataset.cost || '0', 10);
       const turboVal = chkTurbo?.checked ? parseInt(chkTurbo.dataset.cost || '0', 10) : 0;
       const ecuVal = chkEcu?.checked ? parseInt(chkEcu.dataset.cost || '0', 10) : 0;
+
+      // Update ECU Prerequisite Status Indicator
+      const ecuReady = selEngine?.value === '4' && selTrans?.value === '3' && Boolean(chkTurbo?.checked);
+      if (ecuPrereqStatus) {
+        if (ecuReady) {
+          ecuPrereqStatus.textContent = '✓ ครบเงื่อนไข ECU Remap แล้ว (Engine 4 + Trans 3 + Turbo ON) · Sport+ เท่านั้น';
+          ecuPrereqStatus.className = 'text-[10px] font-mono text-mint leading-relaxed';
+        } else if (chkEcu?.checked) {
+          ecuPrereqStatus.textContent = '⚠️ ในเกมต้องติด Engine 4 + Trans 3 + Turbo ON ให้ครบก่อนจึงจะติด ECU Remap ได้';
+          ecuPrereqStatus.className = 'text-[10px] font-mono text-danger leading-relaxed';
+        } else {
+          ecuPrereqStatus.textContent = '*เงื่อนไข ECU: ต้องติด Engine 4 + Trans 3 + Turbo ON (เฉพาะ Sport+ เท่านั้น)';
+          ecuPrereqStatus.className = 'text-[10px] font-mono text-amber-300 leading-relaxed';
+        }
+      }
 
       // Update Individual Label Subtotals
       if (costEngine) costEngine.textContent = formatNumber(engVal);

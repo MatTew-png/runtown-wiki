@@ -1,6 +1,6 @@
 ---
 title: "Store Robbery: งัดร้านค้า (5vs5 GvG Tournament)"
-description: "คู่มือสงครามงัดร้านค้า 5vs5 รูปแบบทัวร์นาเมนต์: ตารางเวลา 12:00-03:00, ระบบแยก World, กฎการสมัคร NPC 5 นาที (กด G ดูกระดาน), สูตรคราฟต์ Breaching Kit, และของรางวัล Diamond Ingot / Dirty Money / Lucky Box"
+description: "คู่มือสงครามงัดร้านค้า 5vs5 รูปแบบทัวร์นาเมนต์: เปิดสูงสุด 6 ร้าน (12:00-03:00), วง Playzone (-30 HP/วิ), รองรับระบบ Party สูงสุด 7 คน/แก๊ง/ร้าน, สูตร Breaching Kit และของรางวัล Painkiller / AED / Cement / Diamond Ingot"
 category: "gang"
 categoryName: "แก๊ง & ครอบครัว"
 order: 2
@@ -8,7 +8,7 @@ icon: "🏪"
 iconImage: "/items/icons/transparent/breaching_kit.png"
 badge: "GVG TOURNAMENT"
 status: "ready"
-updatedAt: "OCTOBER 2026"
+updatedAt: "2026-12-19"
 tool: "Breaching Kit (ชุดอุปกรณ์งัดแงะ)"
 risk: "สงครามแยก World (5vs5)"
 ---
@@ -46,13 +46,13 @@ risk: "สงครามแยก World (5vs5)"
 
 | หัวข้อกำหนด | รายละเอียดระบบ | คำแนะนำ & ข้อควรระวัง |
 | :--- | :--- | :--- |
-| **จำนวนผู้เล่น** | **5 vs 5 คน** (ระบบทีม) | ผู้เข้าแข่งขันทุกคน**ต้องมีรายชื่อใน [Headquarter (HQ)](/guides/gang/headquarter)** |
-| **จำนวนร้านค้าที่เปิด** | **3 ร้าน** (ช่วงทดสอบระบบ Beta) | ติดตามสถานะร้านค้าและไอคอนร้านได้โดยตรงจาก **หน้าแผนที่ (Map)** |
+| **จำนวนผู้เล่น** | **5 vs 5 คน** (แก๊ง / Party) | ต้องมีรายชื่อใน [Headquarter (HQ)](/guides/gang/headquarter) หรือเข้าร่วมผ่าน [ระบบ Party](/guides/gang/party-and-emp) |
+| **จำนวนร้านค้าที่เปิด** | **สูงสุด 6 ร้าน** *(อัปเดต Patch 1.4.51)* | เพิ่มจาก 3 → 6 ร้าน ติดตามสถานะและไอคอนร้านได้โดยตรงจาก **หน้าแผนที่ (Map)** |
 | **ช่วงเวลาเปิดทำการ** | **12:00 น. ถึง 03:00 น.** (เวลาประเทศไทย) | ร้านจะไม่เปิดในช่วงเช้าตรู่ (03:01 - 11:59) |
 | **รอบแรกหลังเปิดเซิร์ฟ** | **สุ่มเกิด 30 - 50 นาที** หลังเซิร์ฟเวอร์เปิด | ให้สมาชิกแก๊งสแตนด์บายเตรียมอาวุธและ Breaching Kit ให้พร้อม |
 | **คูลดาวน์หลังจบการแข่งขัน** | **40 นาที** (นับจากร้านก่อนหน้าจบลง) | เมื่อหมดคูลดาวน์ระบบจะสุ่มเปิดร้านค้ารอบถัดไป |
-| **มิติพื้นที่ (World Instance)** | **แยก World อิสระ** | ผู้เล่นภายนอกไม่สามารถมองเห็นหรือเข้ามายิงแทรกแซงได้ |
-| **ระบบหลังพ่ายแพ้** | **ชุบชีวิตอัตโนมัติ** | ทีมที่สลบจะได้รับการชุบชีวิตฟื้นฟู และวาร์ปส่งกลับมายังมิติปกติทันที |
+| **มิติพื้นที่ & วง Playzone** | **แยก World อิสระ + วงขอบเขต** | วง Playzone แสดงเมื่อเข้าใกล้ระยะ **20 หน่วย** หากออกนอกวงเสียเลือด **-30 HP/วินาที** *(Patch 1.5.0)* |
+| **ระบบหลังพ่ายแพ้** | **ชุบชีวิตอัตโนมัติ (ไม่รีอาหาร/ความเครียด)** | ทีมที่สลบจะได้รับการชุบชีวิตและวาร์ปกลับโลกปกติ โดย**ไม่รีเซ็ตค่าอาหารและความเครียด** *(Patch 1.4.50)* |
 
 ---
 
@@ -71,7 +71,7 @@ risk: "สงครามแยก World (5vs5)"
           <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-mint/10 text-mint border border-mint/20">RADAR</span>
         </div>
         <div class="font-bold text-white text-sm">เช็คแผนที่เมือง (Map)</div>
-        <p class="text-xs text-slate-300 mt-1 leading-relaxed">ตรวจดู 3 ร้านค้าที่เปิดระบบ (12:00 - 03:00) และสังเกตสถานะคูลดาวน์ 40 นาที</p>
+        <p class="text-xs text-slate-300 mt-1 leading-relaxed">ตรวจดูร้านค้าที่เปิดระบบพร้อมกันสูงสุด 6 ร้าน (12:00 - 03:00) และสังเกตสถานะคูลดาวน์ 40 นาที</p>
       </div>
       <div class="p-3.5 rounded-xl bg-paper/90 border border-line hover:border-mint/50 transition-all">
         <div class="flex items-center justify-between mb-1.5">
@@ -179,6 +179,21 @@ risk: "สงครามแยก World (5vs5)"
 
 ---
 
+## ⚖️ กติกาการปะทะ & ข้อจำกัดสำคัญ (Combat Rules & Patch Updates)
+
+* **วงขอบเขตพื้นที่เล่น (Playzone Ring — Patch 1.5.0):** ขอบวงจะเริ่มปรากฏให้เห็นเมื่อผู้เล่นเข้าใกล้ในระยะ **20 หน่วย** หากก้าวออกนอกเขตวงจะได้รับดาเมจ **`-30 HP/วินาที`** ทันที
+* **Friendly Fire เปิดใช้งาน (Patch 1.4.14):** การโจมตีในโหมดงัดร้านสามารถโดนเพื่อนร่วมทีมได้ ต้องระวังจังหวะการเหวี่ยงอาวุธและยืนตำแหน่งให้ดี
+* **ห้ามอุ้มผู้เล่นต่างแก๊ง (Patch 1.4.11):** ไม่สามารถกดอุ้มสมาชิกฝ่ายตรงข้ามหรือผู้เล่นต่างแก๊งในระหว่างการแข่งขันได้
+* **ล็อกสิทธิ์ Active Slot ระหว่าง Dogtag War (Patch 1.5.0):** สมาชิกแก๊งที่อยู่ในช่อง **Slot Active** ของแก๊งที่กำลังมีสตอรี่ [Dogtag War](/guides/gang/dogtag-war) อยู่ **ไม่สามารถเข้าเล่น Store Robbery ได้**
+* **ไม่รีเซ็ตสถานะร่างกาย (Patch 1.4.50):** เมื่อสลบและถูกชุบชีวิตส่งกลับโลกปกติ ค่าอาหารและค่าความเครียดจะไม่ถูกรีเซ็ต
+* **รองรับระบบ Party (Patch 1.5.0):**
+  * สมาชิกที่มีชื่อใน Headquarter และอยู่ใน Party จะมีหน้าต่างเด้งให้เลือกตอนลงทะเบียนว่าจะลงแข่งในนาม **แก๊ง** หรือ **Party**
+  * **จำกัดแก๊งเดียวกันใน 1 Party:** ไม่เกิน **2 คน**
+  * **จำกัดแก๊งเดียวกันในทีม Party ต่อ 1 ร้าน:** รวมทุกทีม Party ในร้านนั้นไม่เกิน **2 คน**
+  * **เพดานรวมต่อ 1 ร้าน:** เมื่อรวมทีมหลักของแก๊ง (5 คน) + ทีม Party (สูงสุด 2 คน) จะมีสมาชิกจากแก๊งเดียวกันในร้านนั้นได้สูงสุด **ไม่เกิน 7 คน** *(อ่านรายละเอียดเพิ่มเติมที่ [ระบบ Party & EMP](/guides/gang/party-and-emp))*
+
+---
+
 ## 🛠️ สูตรคราฟต์ไอเทม Breaching Kit (100% Success)
 
 ไอเทมจำเป็นสำหรับการปลดล็อครางวัลของทีมชนะเลิศ สามารถคราฟต์ได้ที่โต๊ะช่าง:
@@ -208,8 +223,9 @@ risk: "สงครามแยก World (5vs5)"
 | :---: | :--- | :---: | :--- |
 | <img src="/items/icons/transparent/diamond_ingot.png" width="40" height="40" class="object-contain inline-block" alt="Diamond Ingot" decoding="async" /> | **Diamond Ingot** | **2 - 3 ชิ้น** | แร่ระดับแรร์พิเศษ สำหรับคราฟต์อาวุธขั้นสูงและอุปกรณ์ระดับท็อป |
 | <img src="/items/icons/transparent/black_money.png" width="40" height="40" class="object-contain inline-block" alt="Dirty Money" decoding="async" /> | **Dirty Money (เงินแดง)** | **12,000 - 18,000 บาท** | เงินหมุนเวียนแก๊งสำหรับซื้อเสบียง อาวุธ และใช้คราฟต์ HQ Coin |
-| <img src="/items/icons/transparent/aed.png" width="40" height="40" class="object-contain inline-block" alt="AED" decoding="async" /> | **AED (เครื่องกระตุกหัวใจพกพา)** | **8 - 10 เครื่อง** | อุปกรณ์ชุบชีวิตเพื่อนร่วมทีมในสนามรบ ปัจจัยสำคัญสำหรับไฟต์ใหญ่ |
-| <img src="/items/icons/transparent/bandage.png" width="40" height="40" class="object-contain inline-block" alt="Bandage" decoding="async" /> | **Bandage (ผ้าพันแผล)** | **20 - 30 ชิ้น** | เวชภัณฑ์ฟื้นฟูเลือดพื้นฐาน เพิ่มความต่อเนื่องในการรบ |
+| <img src="/items/icons/transparent/aed.png" width="40" height="40" class="object-contain inline-block" alt="AED" decoding="async" /> | **AED (เครื่องกระตุกหัวใจพกพา)** | **10 - 20 เครื่อง** | อุปกรณ์ชุบชีวิตเพื่อนร่วมทีมในสนามรบ *(ปรับเพิ่มจาก 8–10 ใน Patch 1.4.35)* |
+| 💊 | **Painkiller (+40 HP)** | **30 - 50 ชิ้น** | ยาฟื้นฟูเลือดระดับหลัก *(เปลี่ยนจาก Bandage → Painkiller ใน Patch 1.5.1)* |
+| <img src="/items/icons/transparent/cement.png" width="40" height="40" class="object-contain inline-block" alt="Cement" decoding="async" /> | **Cement (ปูน)** | **5 ถุง** | วัตถุดิบงานดำสำคัญสำหรับคราฟต์ Weapon Box Set และ Kryptonite *(เพิ่มใน Patch 1.4.35)* |
 | <img src="/items/icons/transparent/lucky_box.png" width="40" height="40" class="object-contain inline-block" alt="Lucky Box" decoding="async" /> | **Lucky Box** | **1 กล่อง** | กล่องสุ่มรางวัลล้ำค่า ลุ้นรับพิมพ์เขียวอาวุธและไอเทมสุดพิเศษ |
 
 ---
@@ -227,5 +243,7 @@ risk: "สงครามแยก World (5vs5)"
 
 ## 🔗 ลิงก์คู่มือที่เกี่ยวข้อง
 * 👑 **[ระบบแก๊ง Headquarter & เหรียญ HQ Coin](/guides/gang/headquarter)** - คู่มือการขึ้นทะเบียนแก๊งและระบบคลัง Supplies
+* 👥 **[ระบบ Party, Copy Outfit & EMP](/guides/gang/party-and-emp)** - กติกาการลง Store Robbery แบบ Party และอุปกรณ์ยุทธวิธี
+* ⚔️ **[Dogtag War 25vs25 & Team Marker](/guides/gang/dogtag-war)** - สงครามชิงป้ายชื่อและเงื่อนไขล็อก Active Slot
 * 📻 **[วิทยุสื่อสาร Radio (กด O)](/guides/gang/radio)** - สิทธิ์การใช้วอและการตั้งคลื่นความถี่แก๊ง
 * 🗺️ **[แผนที่จุดสำคัญ & จุดตรวจเมือง](/map)** - แผนที่แบบ Interactive สำหรับติดตามจุดเกิดร้านค้า

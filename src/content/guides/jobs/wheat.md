@@ -12,15 +12,23 @@ tool: "เคียวเกี่ยวข้าว (200 RD / โอกาส�
 risk: "สุจริต 100%"
 vehicleTier: "60 - 120 กก."
 itemWeight: "0.50 กก. (แพ็ค 1.0 กก.)"
-updatedAt: "OCTOBER 2026"
+updatedAt: "2026-12-19"
 ---
 
 ## 1. 📋 ข้อมูลเบื้องต้น & สิ่งที่ต้องเตรียม
+
+> [!IMPORTANT]
+> **อัปเดตล่าสุดงานฟาร์มข้าว (Patch 1.4.31 – 1.5.13):**
+> - **บังคับย้ายเวิร์ล `[L]` ก่อนเริ่มฟาร์ม (Patch 1.5.13):** ต้องกดปุ่ม **`[L]` ย้ายเวิร์ล** ในพื้นที่ทุ่งนาก่อนจึงจะเริ่มเกี่ยวข้าวได้
+> - **เวลาเก็บเร็วขึ้นเป็น 9 วินาที/ชิ้น (Patch 1.4.31):** ลดลง -1 วินาทีจากเดิม 10 วินาที
+> - **Foreman Whistle (Patch 1.4.5 / 1.4.15):** โพรเสส/แพ็คเร็วขึ้น **50%** และลดความเครียดที่ได้รับ
+> - **หมายเหตุราคาขาย Eco (Patch 1.3.14):** มีการปรับบาลานซ์ราคาขาย Economy และความเครียดใหม่ทั้งหมด ตัวเลขราคาขายระบบด้านล่างเป็นค่าอ้างอิงเบื้องต้น กรุณาเช็กราคาหน้าจุดขายในเกมอีกครั้ง
+
 - **ประเภทอาชีพ**: งานเกษตรกรรมสุจริต 100% (งานขาว ถูกกฎหมาย ตำรวจไม่จับ)
 - **จุดเด่น**: ทำงานชิวๆ แหล่งเกี่ยวข้าวอยู่ติดกับโรงสี (ขับแค่ 1 กม.) และเป็นวัตถุดิบสำคัญสำหรับคนทำอาหาร
 - **อุปกรณ์ที่ต้องพก**: เคียวเกี่ยวข้าว (Sickle) ซื้อได้ตามร้านค้าทั่วไปราคา **200 RD** (ไม่มีหลอดความทนทาน แต่มีโอกาสพัง 2% ต่อการฟาร์ม 1 ชิ้น แนะนำพกสำรองไว้ 2-3 เล่ม)
 - **เวลาที่ใช้ทำ**:
-  - เกี่ยวข้าวดิบ: **10 วินาที / ชิ้น** (ได้รวงข้าวดิบ 1 ชิ้น)
+  - เกี่ยวข้าวดิบ: **9 วินาที / ชิ้น** (ได้รวงข้าวดิบ 1 ชิ้น — Patch 1.4.31)
   - สีข้าว (โพล): **5 วินาที / ชิ้น** (ข้าวดิบ 1 ชิ้น ➔ ข้าวสารแปรรูป 1 ชิ้น)
   - แพ็คใส่กล่อง: **5 วินาที / 2 ชิ้น** (ข้าวสาร 2 ชิ้น ➔ ได้ข้าวแพ็ค 1 กล่อง)
 - **รถที่แนะนำ**: รถ 120 กก. ขึ้นไป ขนได้เต็มที่คุ้มค่าน้ำมัน
@@ -29,7 +37,7 @@ updatedAt: "OCTOBER 2026"
 
 ### 🌾 สไตล์ที่ 1: ลูปแพ็คกล่องส่งออก (ได้เงินเยอะที่สุด)
 *เหมาะสำหรับคนที่อยากได้เงินก้อนโตจากระบบร้านค้าของเมือง:*
-1. **ไปเกี่ยวข้าว**: ขับรถไปที่ทุ่งนา Grapeseed ทางเหนือ ใช้เคียวยืนเกี่ยวข้าวดิบ (10 วิ/ชิ้น) เก็บใส่ท้ายรถ
+1. **ไปเกี่ยวข้าว**: ขับรถไปที่ทุ่งนา Grapeseed ทางเหนือ กด **`[L]` ย้ายเวิร์ล** แล้วใช้เคียวยืนเกี่ยวข้าวดิบ (9 วิ/ชิ้น) เก็บใส่ท้ายรถ
 2. **เอาไปสีเป็นข้าวสาร**: ขับรถ 1 กิโลไปที่โรงสี Grapeseed Mill เปลี่ยนข้าวดิบเป็นข้าวสารแปรรูป (5 วิ/ชิ้น)
 3. **เอาไปแพ็คใส่กล่อง**: ขับรถลงใต้เข้าเมือง ไปที่โกดังท่าเรือสินค้า แพ็คข้าวสาร 2 ชิ้นเป็นข้าวกล่อง 1 กล่อง (5 วิ/กล่อง)
 4. **นำไปขายรับเงิน**: ขับไปจุดรับซื้อข้าว Morningwood รับเงินก้อนโตทันที **368 RD ต่อกล่อง**!
@@ -40,7 +48,7 @@ updatedAt: "OCTOBER 2026"
 *🔥 ทางลัดยอดนิยม: ไม่ต้องเสียเวลาขับรถลงใต้ 18 กิโลเมตรเพื่อไปแพ็คกล่อง:*
 1. **เกี่ยวข้าวดิบ** ที่ทุ่งนา Grapeseed ให้เต็มคันรถ
 2. **เอาข้าวดิบไปขายต่อให้เพื่อนผู้เล่นด้วยกัน (P2P)**:
-   - นำไปขายให้ **คนทำอาหาร / คนเลี้ยงหมู** รับเงินสดทันที **ต้นละ 100 RD** (ขายระบบได้แค่ 76 RD)
+   - นำไปขายให้ **คนทำอาหาร / คนเลี้ยงหมู** รับเงินสดทันที **ต้นละ 100 RD** (ขายระบบได้แค่ 77 RD)
    - หรือเอาไปใช้เป็นอาหารเลี้ยงหมูในคอกของตัวเอง เพื่อให้หมูโตไว ได้เนื้อหมูจำนวนมาก
 3. ได้เงินสดเข้ากระเป๋าไวมาก ไม่ต้องเหนื่อยขับรถข้ามเกาะ!
 
@@ -76,7 +84,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/wheat_farm.png" alt="จุดฟาร์มข้าว แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>ทุ่งนาข้าว Grapeseed เกี่ยวรวงข้าวดิบ 10 วิ/ชิ้น</span>
+      <span>ทุ่งนาข้าว Grapeseed กด [L] ย้ายเวิร์ลก่อนเกี่ยว (9 วิ/ชิ้น)</span>
       <a href="/map?spot=wheat-farm" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -176,7 +184,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/garage_reset.png" alt="อู่ช่าง รีหัว แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>อู่บริการซ่อมรถและจุดรีเซ็ตค่าสมอง 0% ตลอด 24 ชม.</span>
+      <span>อู่ช่างย้ายจุดหลักไปที่ <strong>Mechanic Plaza</strong> (Patch 1.5.11) — ซ่อมรถและรีเซ็ตค่าสมอง 0%</span>
       <a href="/map?spot=garage-reset" class="text-rose-400 hover:text-rose-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -212,7 +220,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/rebel_south.png" alt="ตู้เรเบลล่าง แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>ตู้เซฟเก็บของท่าเรือใต้ จุดถ่ายเทน้ำหนักก่อนหรือหลังแพ็คข้าว</span>
+      <span>ตู้เซฟท่าเรือใต้ (ห้ามเปิดท้ายรถในอาคาร Rebel Port — Patch 1.2.4) · มี Rebel Cayo + จุดโหลดตู้เซฟบนเกาะ Cayo แล้ว</span>
       <a href="/map?spot=rebel-south" class="text-red-400 hover:text-red-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -221,7 +229,7 @@ updatedAt: "OCTOBER 2026"
 ## 4. 💰 ตารางราคา & รายได้
 | ไอเทม | ไอคอน | น้ำหนัก | เวลาแปรรูป | อัตราผลผลิต | ราคาขาย Eco | ราคาขายคน (P2P) | ช่องทางจำหน่าย |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **ข้าวดิบ (Raw Rice)** | <img src="/items/icons/transparent/raw_rice.png" alt="ข้าวดิบ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 0.50 กก. | 10 วิ/ชิ้น | 1 ชิ้น/รอบ | **77 RD** | **100 RD** | ขายคนทำอาหารได้ราคาดีกว่า Eco! |
+| **ข้าวดิบ (Raw Rice)** | <img src="/items/icons/transparent/raw_rice.png" alt="ข้าวดิบ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 0.50 กก. | **9 วิ/ชิ้น** | 1 ชิ้น/รอบ | **77 RD** | **100 RD** | ขายคนทำอาหารได้ราคาดีกว่า Eco! |
 | **ข้าวแปร (Processed Rice)** | <img src="/items/icons/transparent/processed_rice.png" alt="ข้าวแปร" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 0.50 กก. | 5 วิ/ชิ้น | 1:1 | **134 RD** | - | นำไปแพ็คกล่องต่อ |
 | **ข้าวแพ็ค (Packed Rice)** | <img src="/items/icons/transparent/packed_rice.png" alt="ข้าวแพ็ค" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 1.00 กก. | 5 วิ/2 ชิ้น | 2:1 | **368 RD** | - | จุดรับซื้อข้าว (Rice Selling Point) |
 
@@ -245,9 +253,7 @@ updatedAt: "OCTOBER 2026"
   * หลอดความเหนื่อยจะค่อยๆ เพิ่มขึ้นเรื่อยๆ ตามเวลาปกติ (Passive) การขับรถหรือยืนเฉยๆ จะขึ้นตามเวลาปกติ ไม่ได้เร่งความเร็วแต่อย่างใด
   * **สิ่งเดียวที่เร่งให้หลอดเหนื่อยขึ้นเร็วคือ: การฟาร์ม (เกี่ยวข้าว), การแปรรูป (สีข้าว), และการแพ็คกล่องเท่านั้น!**
   * **เมื่อถึง 100%:** ตัวละครจะ **สลบหรือเสียชีวิตทันที!** ต้องรอให้คนมาชุบ, เรียกหมอมาชุบ หรือเกิดที่โรงพยาบาล
-  * **วิธีการแก้ปัญหา (มี 2 วิธีเท่านั้น):**
-    1. **ไปรีเซ็ตที่สถานที่ต่างๆ:** แวะไปที่ **บาร์เขียว (Del Perro)** หรือ **อู่ช่าง (Chumash)**
-    2. **ใช้ไอเทมช่วยรีหัว**
+  * **วิธีการแก้ปัญหาความเครียด:** แวะ **บาร์เขียว (Del Perro)**, **อู่ช่าง (Mechanic Plaza — Patch 1.5.11)**, โซน **Alcohol Shop**, นั่ง AFK ที่ **Meditiate Zone**, หรือใช้ไอเทม (`Cannabix Roll`, `Chocolate Bar`, `Kebab/Pita`, `Foreman Whistle`) *(ดูครบใน [คู่มือการเอาชีวิตรอด](/guides/survival/vitals))*
 * 🥪 **หลอดอาหาร (Hunger):**
   * มีเฉพาะหลอดอาหารเท่านั้น (ไม่มีค่าน้ำ)
   * แวะร้านสะดวกซื้อซื้อแซนวิช หรือไปกินที่จุดรีหัวตามบาร์หรืออู่

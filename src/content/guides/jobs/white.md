@@ -1,17 +1,25 @@
 ---
 title: "คู่มือฟาร์มงานขาว (Legal White Jobs)"
-description: "เจาะลึกระบบฟาร์มงานขาวทั้ง 8 อาชีพสุจริต: ตัดไม้, ขุดแร่, ฟาร์มข้าว, จี่เหล็ก, เลี้ยงหมู, เก็บดอกไม้, ร่อนคริสตัล, ครัวรันคิทเช่น & ฟู้ดเดลิเวอรี่ พร้อมตารางคำนวณน้ำหนัก เวลากด และอัตราค่าสมองตามขนาดรถ"
+description: "เจาะลึกระบบฟาร์มงานขาวสุจริตครบทุกอาชีพ: ตัดไม้, ขุดแร่, ฟาร์มข้าว, จี่เหล็ก, เลี้ยงหมู, เก็บดอกไม้, ร่อนคริสตัล, ครัวรันคิทเช่น, สแกน Amethyst, เครื่อง Auto Process & ไอเทมบูสต์"
 category: "white_jobs"
 categoryName: "งานขาว"
 order: 1
 icon: "briefcase"
 badge: "MASTER HUB"
-updatedAt: "09 ตุลาคม 2026"
+status: "ready"
+updatedAt: "2026-12-19"
 ---
 
 ## สารบัญงานขาว (White Jobs Directory)
 
 ระบบงานขาวใน **RUN TOWN FiveM** คืออาชีพสุจริต ถูกกฎหมาย 100% ตำรวจไม่จับ มือใหม่ทุกคนเริ่มทำได้ทันที ไม่มีความเสี่ยงเรื่องคุกตาราง วัตถุดิบที่ได้จะนำไปขายเอาเงินสด แปรรูปเพิ่มมูลค่า หรือส่งต่อให้ผู้เล่นสายอื่น เช่น ช่างซ่อมรถ, คุณหมอทำยา, และพ่อครัวทำอาหาร
+
+> [!IMPORTANT]
+> **อัปเดตสำคัญระบบงานขาว (Patch 1.4.5 – 1.5.15):**
+> * **บังคับย้ายเวิร์ล `[L]` ก่อนเริ่มฟาร์ม:** งาน **เลี้ยงหมู, เก็บดอกไม้, ฟาร์มข้าว, ขุดแร่** (Patch 1.5.13) และ **ตัดไม้** (Patch 1.5.15) ต้องกดปุ่ม **`[L]` ย้ายเวิร์ล** ในพื้นที่ฟาร์มก่อนจึงจะเริ่มเก็บของได้
+> * **เวลาเก็บงาน Eco เร็วขึ้น -1 วินาที (Patch 1.4.31):** ตัดไม้ / ขุดแร่ / ฟาร์มข้าว ลดเหลือ **9 วิ/ชิ้น** และ เก็บดอกไม้ ลดเหลือ **7 วิ/ชิ้น**
+> * **Foreman Whistle บัฟแรงขึ้น (Patch 1.4.5 / 1.4.15):** แปรรูป/แพ็คเร็วขึ้น **50%** (จากเดิม 25%) และลดความเครียดที่ได้รับขณะโพรเสส/แพ็ค *(ดูคู่มือ [ไอเทมบูสต์ & อุปกรณ์ LV.2](/guides/jobs/boosters-and-tools))*
+> * **หมายเหตุราคาขาย Eco (Patch 1.3.14):** มีการปรับบาลานซ์ราคาขาย Economy และค่าความเครียดใหม่ทั้งหมด ตัวเลขราคาขายระบบในตารางด้านล่างเป็นค่าอ้างอิงเบื้องต้น กรุณาตรวจสอบราคาขายหน้าจุด NPC ในเกมอีกครั้ง
 
 > [!TIP]
 > ### สำหรับผู้เล่นใหม่: ทำความเข้าใจระบบงานใน 1 นาที (คนไม่เคยเล่นก็เข้าใจได้ทันที!)
@@ -31,16 +39,19 @@ updatedAt: "09 ตุลาคม 2026"
 > * **หลอดสมอง (ความเหนื่อย)** = ยิ่งทำงาน ตัวละครจะยิ่งเหนื่อย ถ้าหลอดแตะ 100% จะเป็นลมสลบ ต้องแวะไปพักผ่อนล้างความเหนื่อยให้เหลือ 0% ที่ "บาร์เขียว" หรือ "อู่ช่าง"
 > * **ตู้เรเบล (ตู้เซฟเชื่อมกัน)** = ตู้เซฟเก็บของที่ฝากของทางเหนือ แล้วไปเปิดหยิบที่ทางใต้ได้เลย ช่วยให้ไม่ต้องขับรถแบกของหนักข้ามเกาะ
 
-| อาชีพงานขาว | อุปกรณ์ทำงาน (200 RD / พัง 2%) | เวลาเก็บของ | น้ำหนัก (ดิบ / กล่อง) | ราคาขายระบบ (ดิบ / แปรรูป / แพ็ค) | ราคาขายผู้เล่น (P2P) | คู่มือเจาะลึก |
+| อาชีพงานขาว | อุปกรณ์ทำงาน (200 RD / พัง 2%) | เวลาเก็บของ | น้ำหนัก (ดิบ / กล่อง) | ราคาขายระบบ (ดิบ / แปรรูป / แพ็ค)* | ราคาขายผู้เล่น (P2P) | คู่มือเจาะลึก |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **1. ตัดไม้** | <img src="/icons/tool_axe_2_1000.png" alt="ขวาน" class="w-5 h-5 inline-block mr-1" decoding="async" /> ขวานตัดไม้ (Axe) | 10 วิ/ชิ้น | 0.5 kg / 1.0 kg | **99 / 171 / 479 RD** | ขายผู้เล่น: **500 - 600 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/woodcutting) |
-| **2. ขุดแร่** | <img src="/icons/tool_pickaxe_2_1000.png" alt="อีเตอร์" class="w-5 h-5 inline-block mr-1" decoding="async" /> อีเตอร์ (Pickaxe) | 10 วิ/ชิ้น | 0.5 kg | โพลหินลุ้นแร่มีค่า | Copper 400 / Gold 600 / Diamond 10,000 RD | [เปิดดูคู่มือ ➔](/guides/jobs/mining) |
-| **3. ฟาร์มข้าว** | <img src="/icons/tool_sickle_2_1000.png" alt="เคียว" class="w-5 h-5 inline-block mr-1" decoding="async" /> เคียวเกี่ยวข้าว (Sickle) | 10 วิ/ชิ้น | 0.5 kg / 1.0 kg | **77 / 134 / 368 RD** | ขายคนทำอาหาร (ข้าวดิบ): **100 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/wheat) |
-| **4. จี่เหล็ก / เศษเหล็ก** | <img src="/items/icons/transparent/steel_ingot.png" alt="เหล็กแท่ง" class="w-5 h-5 inline-block mr-1" decoding="async" /> ถุงมือช่าง / ที่คีบ | 10 วิ (ได้ 2 ชิ้น) | 0.25 kg / 0.5 kg | เศษเหล็ก **83 RD** / แท่งเหล็ก **233 RD** | ขายช่างซ่อมรถ (แท่งเหล็ก): **233 - 240 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/smelting) |
-| **5. เลี้ยงหมู** | <img src="/icons/tool_knife_2_1000.png" alt="มีด" class="w-5 h-5 inline-block mr-1" decoding="async" /> อาหารหมู / มีดชำแหละ | โต 15 นาที (60 ชิ้น) | 0.5 kg / 1.0 kg | **97 / 149 / 380 RD** | ขายคนทำอาหาร (หมูดิบ): **130 - 150 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/pig) |
-| **6. เก็บดอกไม้** | <img src="/icons/tool_scissors_2_1000.png" alt="กรรไกร" class="w-5 h-5 inline-block mr-1" decoding="async" /> กรรไกร / ตะกร้า | **8 วิ/ชิ้น**  *(เร็วสุด)* | 0.5 kg / 1.0 kg | **88 / 155 / 424 RD** | ส่ง รพ. (ดอกสด): **120 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/flowers) |
-| **7. คริสตัล** | <img src="/items/icons/transparent/crystal_ingot.png" alt="คริสตัล" class="w-5 h-5 inline-block mr-1" decoding="async" /> Panning Tray (ตั้งเสาแร่ 2 เสา) | ตามรอบเสาแร่ | 0.5 kg | Raw Crystal 5 + Copper 3 | ⚔️ **ใช้สำหรับอัปเกรดอาวุธขั้นถัดไป** | [เปิดดูคู่มือ ➔](/guides/jobs/crystal) |
-| **8. ครัว & ส่งอาหาร** | 🥙 เตา Doner & เครื่องปิ้งแป้ง | ย่างเนื้อ 3 นาที (ได้ 4 ชิ้น) | 0.5 kg | Rice Grain x2 + เนื้อ Doner | ส่ง รันแมน: **1,500 RD/ชิ้น** (กินลดหิว 50% เครียด -10) | [เปิดดูคู่มือ ➔](/guides/jobs/kitchen) |
+| **1. ตัดไม้** | <img src="/icons/tool_axe_2_1000.png" alt="ขวาน" class="w-5 h-5 inline-block mr-1" decoding="async" /> ขวานตัดไม้ (Axe) *(ต้องย้ายเวิร์ล `[L]`)* | **9 วิ/ชิ้น** | 0.5 kg / 1.0 kg | **99 / 171 / 479 RD** | ขายผู้เล่น: **500 - 600 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/woodcutting) |
+| **2. ขุดแร่** | <img src="/icons/tool_pickaxe_2_1000.png" alt="อีเตอร์" class="w-5 h-5 inline-block mr-1" decoding="async" /> อีเตอร์ (Pickaxe) *(ต้องย้ายเวิร์ล `[L]`)* | **9 วิ/ชิ้น** | 0.5 kg | โพลหินลุ้นแร่มีค่า | Copper 400 / Gold 600 / Diamond 10,000 RD | [เปิดดูคู่มือ ➔](/guides/jobs/mining) |
+| **3. ฟาร์มข้าว** | <img src="/icons/tool_sickle_2_1000.png" alt="เคียว" class="w-5 h-5 inline-block mr-1" decoding="async" /> เคียวเกี่ยวข้าว (Sickle) *(ต้องย้ายเวิร์ล `[L]`)* | **9 วิ/ชิ้น** | 0.5 kg / 1.0 kg | **77 / 134 / 368 RD** | ขายคนทำอาหาร (ข้าวดิบ): **100 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/wheat) |
+| **4. จี่เหล็ก / เศษเหล็ก** | <img src="/items/icons/transparent/steel_ingot.png" alt="เหล็กแท่ง" class="w-5 h-5 inline-block mr-1" decoding="async" /> ถุงมือช่าง / ที่คีบ *(ห้ามใช้ Autofarm)* | 10 วิ (ได้ 2 ชิ้น) | 0.25 kg / 0.5 kg | เศษเหล็ก **83 RD** / แท่งเหล็ก **233 RD** | ขายช่างซ่อมรถ (แท่งเหล็ก): **233 - 240 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/smelting) |
+| **5. เลี้ยงหมู** | <img src="/icons/tool_knife_2_1000.png" alt="มีด" class="w-5 h-5 inline-block mr-1" decoding="async" /> อาหารหมู / มีด *(ย้ายเวิร์ล `[L]` / ห้าม Autofarm)* | โต 15 นาที (60 ชิ้น) | 0.5 kg / 1.0 kg | **97 / 149 / 380 RD** | ขายคนทำอาหาร (หมูดิบ): **130 - 150 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/pig) |
+| **6. เก็บดอกไม้** | <img src="/icons/tool_scissors_2_1000.png" alt="กรรไกร" class="w-5 h-5 inline-block mr-1" decoding="async" /> กรรไกร *(ต้องย้ายเวิร์ล `[L]`)* | **7 วิ/ชิ้น** *(เร็วสุด)* | 0.5 kg / 1.0 kg | **88 / 155 / 424 RD** | ส่ง รพ. / รถหมอ (ดอกสด): **120 RD** | [เปิดดูคู่มือ ➔](/guides/jobs/flowers) |
+| **7. คริสตัล** | <img src="/items/icons/transparent/crystal_ingot.png" alt="คริสตัล" class="w-5 h-5 inline-block mr-1" decoding="async" /> Panning Tray (ซื้อร้านค้าทั่วไป) | ตามรอบเสาแร่ | Raw 0.5 / Ingot **0.1 kg** | Raw Crystal 5 + Copper 3 | ⚔️ **ใช้สำหรับอัปเกรดอาวุธขั้นถัดไป** | [เปิดดูคู่มือ ➔](/guides/jobs/crystal) |
+| **8. ครัว & ส่งอาหาร** | 🥙 เตา Doner & เครื่องปิ้งแป้ง | ย่างเนื้อ 3 นาที (ได้ 4 ชิ้น) | 0.5 kg | Rice Grain x2 + เนื้อ Doner | ส่งรันแมน (Kebab/Pita): **1,500 RD/ชิ้น** | [เปิดดูคู่มือ ➔](/guides/jobs/kitchen) |
+| **9. สแกน Amethyst** | 🔮 Amethyst Scanner + Pickaxe (เกาะ Cayo) | สแกน 60m + ขุดทีละชั้น | Raw / Ingot | Raw Amethyst x10 + Copper Ingot x5 | 🔮 **แร่ระดับสูงบนเกาะ Cayo Perico** | [เปิดดูคู่มือ ➔](/guides/jobs/amethyst) |
+| **10. Auto Process & Pack** | 🚛 รถ Overland 300 KG + Hauler Kit | แปรรูป/แพ็คอัตโนมัติ | 300 KG + Dropbox | ค่าติดตั้ง 500,000 IC / ซ่อม 2,500/แต้ม | ⚡ **รองรับ Foreman Whistle + Steel Line** | [เปิดดูคู่มือ ➔](/guides/jobs/auto-process) |
+| **11. ไอเทมบูสต์ & LV.2** | ⚡ LV.2 Tools / Charm / Whistle / Permit | บูสต์เวลา & ผลผลิต x2 | ไอเทมเสริม | Paycheck 5,000/30น. · Key Shard x10 | 🎁 **รวมบัฟงานขาว & Online Reward** | [เปิดดูคู่มือ ➔](/guides/jobs/boosters-and-tools) |
 
 ---
 
@@ -71,7 +82,7 @@ updatedAt: "09 ตุลาคม 2026"
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">เวลาฟาร์ม</span>
-          <strong class="text-amber-300">10 วินาที / ชิ้น</strong>
+          <strong class="text-amber-300">9 วินาที / ชิ้น</strong>
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">น้ำหนัก (ดิบ ➔ กล่อง)</span>
@@ -114,7 +125,7 @@ updatedAt: "09 ตุลาคม 2026"
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">เวลาฟาร์ม</span>
-          <strong class="text-blue-300">10 วินาที / ชิ้น</strong>
+          <strong class="text-blue-300">9 วินาที / ชิ้น</strong>
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">น้ำหนักหิน</span>
@@ -157,7 +168,7 @@ updatedAt: "09 ตุลาคม 2026"
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">เวลาฟาร์ม</span>
-          <strong class="text-yellow-300">10 วินาที / ชิ้น</strong>
+          <strong class="text-yellow-300">9 วินาที / ชิ้น</strong>
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">น้ำหนัก (ดิบ ➔ กล่อง)</span>
@@ -273,11 +284,11 @@ updatedAt: "09 ตุลาคม 2026"
           <h3 class="text-base font-bold text-white group-hover:text-rose-300 transition-colors">6. งานเก็บดอกไม้ (Flower Gathering)</h3>
         </div>
         <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold">
-          ⚡ เก็บไวสุด 8 วิ/ชิ้น
+          ⚡ เก็บไวสุด 7 วิ/ชิ้น
         </span>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        งานที่เก็บไวที่สุดในเกม (8 วินาทีต่อชิ้น) หรือนำดอกไม้สดไปส่งให้คุณหมอที่ รพ. Pillbox Hill รับเงินสดทันทีดอกละ 120 RD โดยไม่ต้องแพ็คกล่อง
+        งานที่เก็บไวที่สุดในเกม (7 วินาทีต่อชิ้น) หรือนำดอกไม้สดไปส่งให้คุณหมอที่ รพ. Pillbox Hill / รถหมอ รับเงินสดทันทีดอกละ 120 RD โดยไม่ต้องแพ็คกล่อง
       </p>
       <div class="grid grid-cols-2 gap-2 text-[11px] font-mono pt-2 border-t border-slate-800">
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
@@ -286,7 +297,7 @@ updatedAt: "09 ตุลาคม 2026"
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">เวลาฟาร์ม</span>
-          <strong class="text-rose-300">8 วินาที / ชิ้น</strong>
+          <strong class="text-rose-300">7 วินาที / ชิ้น</strong>
         </div>
         <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
           <span class="text-slate-400 block text-[10px]">น้ำหนัก (ดิบ ➔ กล่อง)</span>
@@ -403,12 +414,13 @@ updatedAt: "09 ตุลาคม 2026"
 1. 🍸 **บาร์เขียว / บาร์รีหัว (Del Perro ชายหาดฝั่งตะวันตก)**  
    * **หน้าที่:** แวะสั่งเครื่องดื่มกินเพื่อ **"ล้างหลอดความเหนื่อย (หลอดสมอง)" ให้กลับมาเหลือ 0% ทันที**  
    * ⚠️ *ข้อสำคัญ: บาร์ทั่วไปในเมืองไม่สามารถล้างหลอดสมองได้ ต้องมาที่บาร์เขียวแห่งนี้เท่านั้น!*
-2. 🔧 **อู่ช่างซ่อมรถ (Chumash เลียบทางด่วนชายฝั่ง)**  
-   * **หน้าที่:** ขับรถมาซ่อมเมื่อรถชนหรือพัง และที่นี่สามารถช่วย **ล้างหลอดสมองเหลือ 0%** ได้เช่นกัน
+2. 🔧 **อู่ช่างซ่อมรถ (ย้ายไปที่ Mechanic Plaza — Patch 1.5.11)**  
+   * **หน้าที่:** ขับรถมาซ่อม/แต่งรถ (รวมถึงติดตั้ง Hauler Kit) และช่วย **ล้างหลอดสมองเหลือ 0%** ได้เช่นกัน *(หมายเหตุ: เดิมอยู่ Chumash ปัจจุบันย้ายพิกัดหลักไป Mechanic Plaza แล้ว)*
 3. 🗄️ **ตู้เรเบลทะเลทราย (Grand Senora Desert ข้างทางรถไฟ)**  
    * **หน้าที่:** ตู้เซฟเก็บของส่วนตัวทางตอนเหนือ ฝากของที่ฟาร์มได้ไว้ที่นี่เพื่อไม่ให้รถหนัก
-4. 🗄️ **ตู้เรเบลล่าง (Elysian Island ท่าเรืออุตสาหกรรมใต้)**  
-   * **หน้าที่:** ตู้เซฟเก็บของส่วนตัวทางตอนใต้ **ซึ่งเชื่อมต่อกับตู้ทะเลทราย!** ฝากของจากทะเลทรายแล้วขับรถตัวเปล่ามาเปิดหยิบของที่นี่เพื่อนำไปแพ็คหรือขายได้เลยทันที
+4. 🗄️ **ตู้เรเบลล่าง (Elysian Island ท่าเรืออุตสาหกรรมใต้) & Rebel Cayo (เกาะ Cayo Perico)**  
+   * **หน้าที่:** ตู้เซฟเก็บของส่วนตัวเชื่อมกันทั่วเมือง! ปัจจุบันเพิ่ม **Rebel Cayo** และ **จุดโหลดตู้เซฟบนเกาะ Cayo** (Patch 1.4.56 / 1.5.0) สำหรับสายฟาร์ม Amethyst
+   * ⚠️ **ข้อควรระวัง (Patch 1.2.4):** **ห้ามเปิดท้ายรถภายในอาคาร Rebel Port (เรเบลท่าเรือ)** ให้จอดขนถ่ายด้านนอกหรือใช้จุดโหลดตู้เซฟแทน
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
   <div class="rounded-xl border border-emerald-500/30 bg-slate-900/90 overflow-hidden shadow-lg group hover:border-emerald-400 transition-all">
@@ -461,3 +473,4 @@ updatedAt: "09 ตุลาคม 2026"
 | 🛵 **มอเตอร์ไซค์/รถเล็ก (60 กก.)** | 60 กก. | 15 กก. | **75 กก.** | **150 ชิ้น** | **75 กล่อง** | ~12 นาที |
 | 🚗 **รถเก๋ง/กระบะกลาง (120 กก.)** | 120 กก. | 15 กก. | **135 กก.** | **270 ชิ้น** | **135 กล่อง** | ~22 นาที |
 | 🛻 **รถกระบะใหญ่/รถตู้ (150 กก.)** | 150 กก. | 15 กก. | **165 กก.** | **330 ชิ้น** | **165 กล่อง** | ~27 นาที |
+| 🚛 **Overland (300 กก.)** *(Patch 1.4.30)* | 300 กก. | 15 กก. | **315 กก.** | **630 ชิ้น** | **315 กล่อง** | ใช้ [Auto Process](/guides/jobs/auto-process) ได้! |

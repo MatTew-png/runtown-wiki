@@ -1,6 +1,6 @@
 ---
 title: "ตัดไม้ (Woodcutting)"
-description: "คู่มืออาชีพตัดไม้: แหล่งตัดไม้ Paleto, โรงเลื่อยแปรรูป, จุดแพ็คกล่อง, ราคาขาย Eco (90/171/479 RD), ขายผู้เล่น 500-600 RD, ขวานร้านค้า 200 RD และการคำนวณท้ายรถ"
+description: "คู่มืออาชีพตัดไม้: แหล่งตัดไม้ Paleto (9 วิ/ชิ้น), โรงเลื่อยแปรรูป, จุดแพ็คกล่อง, ราคาขาย Eco (99/171/479 RD), ขายผู้เล่น 500-600 RD, ขวานร้านค้า 200 RD และการคำนวณท้ายรถ"
 category: "white_jobs"
 categoryName: "งานขาว"
 order: 1
@@ -12,21 +12,30 @@ tool: "ขวานตัดไม้ (200 RD / โอกาสพัง 2%)"
 risk: "สุจริต 100%"
 vehicleTier: "120 - 150 กก."
 itemWeight: "0.50 กก. (แพ็ค 1.0 กก.)"
-updatedAt: "OCTOBER 2026"
+updatedAt: "2026-12-19"
 ---
 
 ## 1. 📋 ข้อมูลเบื้องต้น & สิ่งที่ต้องเตรียม
+
+> [!IMPORTANT]
+> **อัปเดตล่าสุดงานตัดไม้ (Patch 1.4.31 – 1.5.15):**
+> - **บังคับย้ายเวิร์ล `[L]` ก่อนเริ่มฟาร์ม (Patch 1.5.15):** ต้องกดปุ่ม **`[L]` ย้ายเวิร์ล** ในพื้นที่ป่าสนก่อนจึงจะเริ่มตัดไม้ได้
+> - **เวลาตัดเร็วขึ้นเป็น 9 วินาที/ชิ้น (Patch 1.4.31):** ลดลง -1 วินาทีจากเดิม 10 วินาที
+> - **`Premium Wood Crate` ใช้คราฟต์แทน `Wood Crate` ได้ (Patch 1.4.32):** สามารถใช้ทดแทนลังไม้ปกติในโต๊ะคราฟต์ได้ทันที
+> - **Foreman Whistle (Patch 1.4.5 / 1.4.15):** โพรเสส/แพ็คเร็วขึ้น **50%** และลดความเครียดที่ได้รับ
+> - **หมายเหตุราคาขาย Eco (Patch 1.3.14):** มีการปรับบาลานซ์ราคาขาย Economy และความเครียดใหม่ทั้งหมด ตัวเลขราคาขายระบบด้านล่างเป็นค่าอ้างอิงเบื้องต้น กรุณาเช็กราคาหน้าจุดขายในเกมอีกครั้ง
+
 - **ประเภทอาชีพ**: งานสุจริต 100% (งานขาว ถูกกฎหมาย ตำรวจไม่จับ)
 - **จุดเด่น**: ได้เงินค่ากล่องแพ็คสูงที่สุดในเกม (**479 RD ต่อกล่อง** หรือขายให้ผู้เล่น **500 - 600 RD**) เหมาะสำหรับคนชอบวิ่งลูปยาวรอบเกาะ
 - **อุปกรณ์ที่ต้องพก**: ขวานตัดไม้ (Axe) ซื้อได้ตามร้านค้าทั่วไปในราคาชิ้นละ **200 RD** (ไม่มีหลอดความทนทาน แต่มีโอกาสพัง 2% ต่อการฟาร์ม 1 ชิ้น แนะนำพกสำรองไว้ 2-3 เล่ม)
 - **เวลาที่ใช้ทำ**:
-  - ตัดไม้ดิบ: **10 วินาที / ชิ้น** (ได้ท่อนไม้ดิบ 1 ชิ้น)
+  - ตัดไม้ดิบ: **9 วินาที / ชิ้น** (ได้ท่อนไม้ดิบ 1 ชิ้น — Patch 1.4.31)
   - แปรรูปไม้ (โพล): **5 วินาที / ชิ้น** (ไม้ดิบ 1 ชิ้น ➔ ไม้แปรรูป 1 ชิ้น)
   - แพ็คใส่กล่อง: **5 วินาที / 2 ชิ้น** (ใช้ไม้แปรรูป 2 ชิ้น ➔ ได้ไม้แพ็ค 1 กล่อง)
 - **รถที่แนะนำ**: รถกระบะหรือรถตู้ (จุได้ 120 - 150 กก.) เพื่อขนไม้ได้คุ้มค่าน้ำมันรอบวิ่ง
 
 ## 2. 🔄 วิธีการทำงานแบบ 4 สเต็ปง่ายๆ (ทำตามได้ทันที)
-- **สเต็ปที่ 1 (ไปตัดไม้)**: ขับรถขึ้นเหนือไปที่ป่าสน Paleto Forest ถือขวานเดินเข้าหาต้นไม้แล้วกดยืนตัด (รอหลอดโหลด 10 วิ) ตัดไม้ดิบใส่รถและกระเป๋าตัวละคร
+- **สเต็ปที่ 1 (ไปตัดไม้)**: ขับรถขึ้นเหนือไปที่ป่าสน Paleto Forest กด **`[L]` ย้ายเวิร์ล** แล้วถือขวานเดินเข้าหาต้นไม้กดยืนตัด (รอหลอดโหลด 9 วิ) ตัดไม้ดิบใส่รถและกระเป๋าตัวละคร
 - **สเต็ปที่ 2 (เอาไปแปรรูป)**: ขับรถลงมานิดเดียวที่โรงเลื่อย Paleto Sawmill (ห่างแค่ 2 กม.) นำไม้ดิบเข้าเครื่องแปรรูปเป็นไม้แผ่นเรียบ (ใช้เวลา 5 วิ/ชิ้น)
 - **สเต็ปที่ 3 (เอาไปแพ็คใส่กล่อง)**: ขับรถลงใต้เข้าเมือง ไปที่โกดังท่าเรือสินค้า Industrial Docks นำไม้แปรรูป 2 ชิ้น มาแพ็คลงกล่องไม้ลัง (ใช้เวลา 5 วิ/กล่อง)
 - **สเต็ปที่ 4 (นำไปขายรับเงินสด)**: ขับรถต่อไปที่จุดรับซื้อไม้ El Burro Heights กดขายรับเงินสดเข้ากระเป๋าทันที **479 RD ต่อกล่อง** (หรือนำไปขายผู้เล่นคนอื่นได้ถึง **500 - 600 RD**)!
@@ -54,7 +63,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/wood_farm.png" alt="จุดฟาร์มไม้ แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>ป่าสนเขา Paleto Forest ตัดท่อนไม้ดิบ 10 วิ/ชิ้น</span>
+      <span>ป่าสนเขา Paleto Forest กด [L] ย้ายเวิร์ลก่อนตัด (9 วิ/ชิ้น)</span>
       <a href="/map?spot=wood-farm" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -153,7 +162,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/garage_reset.png" alt="อู่ช่าง รีหัว แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>อู่บริการซ่อมรถและจุดรีเซ็ตค่าสมอง 0% ตลอด 24 ชม.</span>
+      <span>อู่ช่างย้ายจุดหลักไปที่ <strong>Mechanic Plaza</strong> (Patch 1.5.11) — ซ่อมรถและรีเซ็ตค่าสมอง 0%</span>
       <a href="/map?spot=garage-reset" class="text-rose-400 hover:text-rose-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -189,7 +198,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/rebel_south.png" alt="ตู้เรเบลล่าง แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>ตู้เซฟเก็บของท่าเรือใต้ จุดถ่ายเทน้ำหนักก่อนหรือหลังแพ็คไม้</span>
+      <span>ตู้เซฟท่าเรือใต้ (ห้ามเปิดท้ายรถในอาคาร Rebel Port — Patch 1.2.4) · มี Rebel Cayo + จุดโหลดตู้เซฟบนเกาะ Cayo แล้ว</span>
       <a href="/map?spot=rebel-south" class="text-red-400 hover:text-red-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -198,7 +207,7 @@ updatedAt: "OCTOBER 2026"
 ## 4. 💰 ตารางราคา & รายได้
 | ไอเทม | ไอคอน | น้ำหนัก | เวลาแปรรูป | อัตราผลผลิต | ราคาขายระบบ (Eco) | ราคาขายผู้เล่น (P2P) | ช่องทางจำหน่าย |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **ไม้ดิบ (Raw Wood)** | <img src="/items/icons/transparent/raw_wood.png" alt="ไม้ดิบ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 0.50 กก. | 10 วิ/ชิ้น | 1 ชิ้น/รอบ | **99 RD** | - | ขายทันที / นำไปโพล |
+| **ไม้ดิบ (Raw Wood)** | <img src="/items/icons/transparent/raw_wood.png" alt="ไม้ดิบ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 0.50 กก. | **9 วิ/ชิ้น** | 1 ชิ้น/รอบ | **99 RD** | - | ขายทันที / นำไปโพล |
 | **ไม้แปร (Processed Wood)** | <img src="/items/icons/transparent/processed_wood.png" alt="ไม้แปร" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 0.50 กก. | 5 วิ/ชิ้น | 1:1 (ดิบ 1 ➔ แปร 1) | **171 RD** | - | ขายจุดรับซื้อ / ส่งแพ็ค |
 | **ไม้แพ็ค (Packed Wood)** | <img src="/items/icons/transparent/packed_wood.png" alt="ไม้แพ็ค" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 1.00 กก. | 5 วิ/2 ชิ้น | 2:1 (แปร 2 ➔ แพ็ค 1) | **479 RD** | 🔥 **500 - 600 RD** | จุดขายไม้ (ขายคนได้ราคาสูงสุด) |
 
@@ -224,9 +233,7 @@ updatedAt: "OCTOBER 2026"
   * **สิ่งเดียวที่เร่งให้หลอดเหนื่อยขึ้นเร็วคือ: การฟาร์ม (ตัดไม้), การแปรรูป (เลื่อยไม้), และการแพ็คกล่องเท่านั้น!**
   * การขับรถหรือยืนเฉยๆ หลอดจะขึ้นตามเวลาปกติ ไม่ได้เร่งความเร็วแต่อย่างใด
   * **เมื่อถึง 100%:** ตัวละครจะ **สลบหรือเสียชีวิตทันที!** ต้องรอให้คนมาชุบ, เรียกหมอมาชุบ หรือเกิดที่โรงพยาบาล
-  * **วิธีการแก้ปัญหา (มี 2 วิธีเท่านั้น):**
-    1. **ไปรีเซ็ตที่สถานที่ต่างๆ:** เช่น **บาร์เขียว (Del Perro)** หรือ **อู่ช่าง (Chumash)**
-    2. **ใช้ไอเทมช่วยรีหัว**
+  * **วิธีการแก้ปัญหาความเครียด:** แวะ **บาร์เขียว (Del Perro)**, **อู่ช่าง (Mechanic Plaza — Patch 1.5.11)**, โซน **Alcohol Shop**, นั่ง AFK ที่ **Meditiate Zone**, หรือใช้ไอเทม (`Cannabix Roll`, `Chocolate Bar`, `Kebab/Pita`, `Foreman Whistle`) *(ดูครบใน [คู่มือการเอาชีวิตรอด](/guides/survival/vitals))*
 * 🥪 **หลอดอาหาร (Hunger):**
   * มีเฉพาะหลอดอาหารเท่านั้น (ไม่มีค่าน้ำ)
   * แวะร้านสะดวกซื้อเพื่อซื้อแซนวิช หรือไปกินที่จุดรีหัวตามบาร์หรืออู่

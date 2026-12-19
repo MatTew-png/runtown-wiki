@@ -47,3 +47,7 @@ docs/.obsidian/workspace*
 docs/.obsidian/cache/
 docs/.trash/
 
+# Raw Discord media cache (540MB+ videos/images — host externally via R2/YouTube)
+docs/10_Inbox/discord-raw/media/
+
+

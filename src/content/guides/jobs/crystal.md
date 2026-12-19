@@ -11,13 +11,21 @@ status: "ready"
 tool: "Panning Tray (ตั้งเสาแร่ได้ 2 เสา)"
 risk: "สุจริต 100%"
 vehicleTier: "120 - 150 กก."
-itemWeight: "0.50 กก."
-updatedAt: "OCTOBER 2026"
+itemWeight: "Raw 0.50 กก. / Ingot 0.10 กก."
+updatedAt: "2026-12-19"
 ---
 
 ## 1. 📋 ข้อมูลเบื้องต้น & กลไกสำคัญของ Crystal Job
+
+> [!IMPORTANT]
+> **อัปเดตล่าสุดงานคริสตัล (Patch 1.2.10 – 1.4.15):**
+> - **ซื้อ `Panning Tray` ได้ที่ร้านค้าทั่วไป (Patch 1.2.10):** หาซื้อถาดร่อนแร่ได้สะดวกจากร้านค้าทั่วไป
+> - **น้ำหนัก `Crystal Ingot` ลดเหลือ `0.10 กก.` (Patch 1.3.1):** เบามาก พกพาหรือขนส่งได้จำนวนมหาศาล (เดิม 0.20 กก.)
+> - **เพิ่มจุดเก็บรถที่ Crystal Process (Patch 1.3.9):** สามารถเก็บรถที่จุดโพลคริสตัลได้สะดวกขึ้น
+> - **Foreman Whistle (Patch 1.4.5 / 1.4.15):** โพรเสสเร็วขึ้น **50%** และลดความเครียดที่ได้รับ
+
 * **ประเภทอาชีพ**: งานเทคโนโลยีขุดสกัดแร่อัญมณีสุจริต 100% (งานขาว ถูกกฎหมาย)
-* **อุปกรณ์หลักที่ใช้**: **Panning Tray (ถาดร่อนแร่)** สำหรับใช้กดวางตั้งเสาแร่
+* **อุปกรณ์หลักที่ใช้**: **Panning Tray (ถาดร่อนแร่)** ซื้อได้ที่ร้านค้าทั่วไป สำหรับใช้กดวางตั้งเสาแร่
 * **พื้นที่ปฏิบัติงาน**: บริเวณ **พื้นที่น้ำตื้น** ริมแม่น้ำ Zancudo River (สามารถสังเกตและดูขอบเขตโซนได้จาก **Blip บนแผนที่**)
 * **ขีดจำกัดการตั้งเสา**: **ผู้เล่นสามารถตั้งเสาแร่ได้พร้อมกันสูงสุด 2 เสา** ในเวลาเดียวกัน
 * **การรับผลผลิต**: ผู้เล่นจะได้รับไอเทม **Raw Crystal (คริสตัลดิบ)** เมื่อเสาแร่ทำงานครบจบรอบ
@@ -127,7 +135,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/crystal_pro.png" alt="จุดโพลคริสตัล แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>โกดังท่าเรือใต้ ประกอบผลึกแท่ง (Raw Crystal 5 + Copper Ingot 3)</span>
+      <span>โกดังท่าเรือใต้ ประกอบผลึกแท่ง (Raw Crystal 5 + Copper Ingot 3) · มีจุดเก็บรถ (Patch 1.3.9)</span>
       <a href="/map?spot=crystal-pro" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -173,7 +181,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/rebel_south.png" alt="ตู้เรเบลล่าง แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>จุดเบิก Raw Crystal + Copper Ingot ออกมาเข้าแท่นโพลคริสตัล</span>
+      <span>จุดเบิก Raw Crystal + Copper Ingot (ห้ามเปิดท้ายรถในอาคาร Rebel Port — Patch 1.2.4) · มี Rebel Cayo + จุดโหลดตู้เซฟบนเกาะ Cayo</span>
       <a href="/map?spot=rebel-south" class="text-red-400 hover:text-red-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -209,7 +217,7 @@ updatedAt: "OCTOBER 2026"
       <img src="/maps/spots/garage_reset.png" alt="อู่ช่าง รีหัว แผนที่ FiveM" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async" />
     </div>
     <div class="p-3 text-xs text-slate-300 bg-slate-950/70 flex items-center justify-between border-t border-slate-800/80">
-      <span>อู่บริการซ่อมรถและจุดรีเซ็ตค่าสมอง 0% ตลอด 24 ชม.</span>
+      <span>อู่ช่างย้ายจุดหลักไปที่ <strong>Mechanic Plaza</strong> (Patch 1.5.11) — ซ่อมรถและรีเซ็ตค่าสมอง 0%</span>
       <a href="/map?spot=garage-reset" class="text-rose-400 hover:text-rose-300 font-semibold flex items-center gap-1">เปิดแผนที่สด ➔</a>
     </div>
   </div>
@@ -220,7 +228,7 @@ updatedAt: "OCTOBER 2026"
 ## 6. 📦 ตารางสูตรไอเทม & วัตถุดิบ
 | วัตถุดิบที่ใช้ | ไอคอน | จำนวนต่อรอบ | น้ำหนัก | ผลผลิตที่ได้รับ | ไอคอนผลผลิต | สัดส่วนผลผลิต | ประโยชน์หลัก / การนำไปใช้งาน |
 | :--- | :---: | :---: | :---: | :--- | :---: | :---: | :--- |
-| **Raw Crystal (คริสตัลดิบ)** | <img src="/items/icons/transparent/raw_crystal.png" alt="คริสตัลดิบ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **5 ชิ้น** | 0.50 กก. | **Crystal Ingot (แท่งคริสตัล)** | <img src="/items/icons/transparent/crystal_ingot.png" alt="แท่งคริสตัล" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **1 แท่ง** | ⚔️ **วัตถุดิบหลักสำหรับอัปเกรดอาวุธขั้นถัดไป** |
+| **Raw Crystal (คริสตัลดิบ)** | <img src="/items/icons/transparent/raw_crystal.png" alt="คริสตัลดิบ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **5 ชิ้น** | 0.50 กก. | **Crystal Ingot (แท่งคริสตัล)** *(0.10 กก.)* | <img src="/items/icons/transparent/crystal_ingot.png" alt="แท่งคริสตัล" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **1 แท่ง** | ⚔️ **วัตถุดิบหลักสำหรับอัปเกรดอาวุธขั้นถัดไป** |
 | **Copper Ingot (ทองแดงแท่ง)** | <img src="/items/icons/transparent/copper_ingot.png" alt="ทองแดงแท่ง" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **3 แท่ง** | 0.50 กก. | *(ใช้ร่วมในปฏิกิริยาหลอม)* | - | - | ได้จากการหลอมในงานเหมือง (Mining) |
 
 > [!TIP]
@@ -246,9 +254,7 @@ updatedAt: "OCTOBER 2026"
   * หลอดความเหนื่อยจะค่อยๆ เพิ่มขึ้นเรื่อยๆ ตามเวลาปกติ (Passive) ตอนยืนเฝ้าเสาแร่หรือตอนขับรถ หลอดจะขึ้นตามเวลาปกติ ไม่ได้เร่งความเร็วแต่อย่างใด
   * **สิ่งเดียวที่เร่งให้หลอดเหนื่อยขึ้นเร็วคือ: การแก้ไขเสาแร่ขัดข้อง และการแปรรูปที่แท่นโพลคริสตัลเท่านั้น!**
   * **เมื่อถึง 100%:** ตัวละครจะ **สลบหรือเสียชีวิตทันที!** ต้องรอให้คนมาชุบ, เรียกหมอมาชุบ หรือเกิดที่โรงพยาบาล
-  * **วิธีการแก้ปัญหา (มี 2 วิธีเท่านั้น):**
-    1. **ไปรีเซ็ตที่สถานที่ต่างๆ:** เช่น **บาร์เขียว (Del Perro)** หรือ **อู่ช่าง (Chumash)**
-    2. **ใช้ไอเทมช่วยรีหัว**
+  * **วิธีการแก้ปัญหาความเครียด:** แวะ **บาร์เขียว (Del Perro)**, **อู่ช่าง (Mechanic Plaza — Patch 1.5.11)**, โซน **Alcohol Shop**, นั่ง AFK ที่ **Meditiate Zone**, หรือใช้ไอเทม (`Cannabix Roll`, `Chocolate Bar`, `Kebab/Pita`, `Foreman Whistle`) *(ดูครบใน [คู่มือการเอาชีวิตรอด](/guides/survival/vitals))*
 * 🥪 **หลอดอาหาร (Hunger):**
   * มีเฉพาะหลอดอาหารเท่านั้น (ไม่มีค่าน้ำ)
   * ซื้อแซนวิชติดกระเป๋าไว้ล่วงหน้าก่อนขับรถออกมาริมแม่น้ำ Zancudo
