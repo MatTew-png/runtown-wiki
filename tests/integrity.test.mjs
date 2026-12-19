@@ -190,7 +190,7 @@ test('Cloudflare deployment config & static edge artifacts are valid (no stale V
   const wranglerPath = path.join(ROOT, 'wrangler.jsonc');
   assert.ok(fs.existsSync(wranglerPath), 'wrangler.jsonc must exist');
   const wranglerConfig = JSON.parse(fs.readFileSync(wranglerPath, 'utf8'));
-  assert.equal(wranglerConfig.name, 'runtown-wiki');
+  assert.equal(wranglerConfig.name, 'runthukverb-runtown-wiki');
   assert.equal(wranglerConfig.assets?.directory, './dist');
   assert.equal(wranglerConfig.assets?.not_found_handling, '404-page');
   assert.ok(wranglerConfig.assets?.html_handling, 'html_handling must be set');
