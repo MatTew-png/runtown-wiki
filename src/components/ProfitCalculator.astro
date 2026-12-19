@@ -1,269 +1,421 @@
 ---
 import CyberIcon from './CyberIcon.astro';
 import {
-  WHITE_JOBS_COUNT,
   SURVIVAL_RATES,
-  PLAYER_SAFE_CARRY_KG,
-  VEHICLE_TIERS,
+  TRADING_BUFFER_KG,
+  PLAYER_MAX_CARRY_KG,
+  PLAYER_QUEST_MAX_CARRY_KG,
+  EXTRA_BACKPACK_MAX_BONUS_KG,
 } from '../data/economy';
 
-const jobs = [
-  {
-    id: 'pork',
-    name: 'งานหมู',
-    en: 'PORK',
-    icon: 'package',
-    spec: 'ลูปสั้นสุด 7.18 กม. · ดิบ 130–150 RD · กล่อง 380 RD · โต 15 นาที',
-    unitLabel: 'กล่อง',
-    unitKg: 1.0,
-    unitPrice: 380,
-    minsPerPiece: 0.167,
-    brainPerPiece: SURVIVAL_RATES.BRAIN_PROCESS_ACTION_PCT * 2, // 2 raw pieces processed per 1kg box
-  },
+interface MetaJob {
+  id: string;
+  name: string;
+  en: string;
+  badge: string;
+  currency: 'RD' | 'Black Money';
+  icon: string;
+  spec: string;
+  unitLabel: string;
+  unitKg: number;
+  defaultPrice: number;
+  costPerUnit: number;
+  gatherSecPerUnit: number;
+  processSecPerUnit: number;
+  brainGatherPerUnit: number;
+  brainProcessPerUnit: number;
+  supportsHarvestCharm: boolean;
+  supportsForeman: boolean;
+  supportsAutoProcess: boolean;
+  requiresWorldSwitch: boolean;
+  autofarmBlocked: boolean;
+  guideUrl: string;
+}
+
+const jobs: MetaJob[] = [
   {
     id: 'wood',
-    name: 'งานไม้',
+    name: 'งานไม้แปรรูป',
     en: 'WOOD',
+    badge: 'ECO · ย้ายเวิร์ล [L]',
+    currency: 'RD',
     icon: 'tree',
-    spec: 'ลูป 14.0 กม. · กล่อง 479 RD · ขายผู้เล่น 500–600 RD',
+    spec: 'ตัด 9 วิ (1.4.31) · 2 ไม้ดิบ = 1 กล่อง (1 kg) · รองรับ Auto Process 300kg',
     unitLabel: 'กล่อง',
     unitKg: 1.0,
-    unitPrice: 479,
-    minsPerPiece: 0.25,
-    brainPerPiece: SURVIVAL_RATES.BRAIN_PROCESS_ACTION_PCT * 2,
+    defaultPrice: 479,
+    costPerUnit: 8,
+    gatherSecPerUnit: 18, // 2 raw * 9s
+    processSecPerUnit: 15, // 2*5s process + 5s pack
+    brainGatherPerUnit: SURVIVAL_RATES.BRAIN_GATHER_ACTION_PCT * 2,
+    brainProcessPerUnit: SURVIVAL_RATES.BRAIN_PROCESS_ACTION_PCT * 3,
+    supportsHarvestCharm: true,
+    supportsForeman: true,
+    supportsAutoProcess: true,
+    requiresWorldSwitch: true,
+    autofarmBlocked: false,
+    guideUrl: '/guides/jobs/woodcutting',
+  },
+  {
+    id: 'pork',
+    name: 'งานฟาร์มหมู',
+    en: 'PORK',
+    badge: 'ECO · ห้าม Autofarm',
+    currency: 'RD',
+    icon: 'package',
+    spec: 'ลูปสั้น 7.18 กม. · 1 กล่อง (1 kg) · ย้ายเวิร์ล [L] ก่อนฟาร์ม',
+    unitLabel: 'กล่อง',
+    unitKg: 1.0,
+    defaultPrice: 380,
+    costPerUnit: 10,
+    gatherSecPerUnit: 14,
+    processSecPerUnit: 10,
+    brainGatherPerUnit: SURVIVAL_RATES.BRAIN_GATHER_ACTION_PCT * 2,
+    brainProcessPerUnit: SURVIVAL_RATES.BRAIN_PROCESS_ACTION_PCT * 2,
+    supportsHarvestCharm: true,
+    supportsForeman: true,
+    supportsAutoProcess: true,
+    requiresWorldSwitch: true,
+    autofarmBlocked: true,
+    guideUrl: '/guides/jobs/pig',
   },
   {
     id: 'flowers',
-    name: 'งานดอกไม้ (ส่ง รพ.)',
+    name: 'งานดอกไม้ (ส่ง รพ./รถหมอ)',
     en: 'FLOWERS',
+    badge: 'ไวสุด 7 วิ · ย้ายเวิร์ล [L]',
+    currency: 'RD',
     icon: 'flower',
-    spec: 'เก็บไวสุด 8 วิ/ดอก · ส่ง รพ. 120 RD/ดอก · กล่อง Del Perro 424 RD',
+    spec: 'เก็บไวสุด 7 วิ/ดอก (1.4.31) · ขายสด รพ./รถหมอ 120 RD (หรือแพ็คกล่อง 424)',
     unitLabel: 'ดอก',
     unitKg: 0.5,
-    unitPrice: 120,
-    minsPerPiece: 0.133,
-    brainPerPiece: SURVIVAL_RATES.BRAIN_GATHER_ACTION_PCT, // Gather only (direct hospital sale)
+    defaultPrice: 120,
+    costPerUnit: 4,
+    gatherSecPerUnit: 7,
+    processSecPerUnit: 0,
+    brainGatherPerUnit: SURVIVAL_RATES.BRAIN_GATHER_ACTION_PCT,
+    brainProcessPerUnit: 0,
+    supportsHarvestCharm: true,
+    supportsForeman: false,
+    supportsAutoProcess: false,
+    requiresWorldSwitch: true,
+    autofarmBlocked: false,
+    guideUrl: '/guides/jobs/flowers',
   },
   {
     id: 'smelting',
-    name: 'งานจี่เหล็ก',
+    name: 'งานจี่เหล็ก (Steel)',
     en: 'SMELTING',
+    badge: '300KG Process Line',
+    currency: 'RD',
     icon: 'wrench',
-    spec: '2 เศษ (0.25kg/ชิ้น) ➔ แท่ง 233 RD · ขายอู่ช่าง 233–240 RD',
+    spec: '2 เศษ = 1 แท่ง (0.5 kg) · รองรับส่ง Process Line รถ 300kg+ (1.4.52)',
     unitLabel: 'แท่ง',
     unitKg: 0.5,
-    unitPrice: 233,
-    minsPerPiece: 0.083,
-    brainPerPiece: SURVIVAL_RATES.BRAIN_PROCESS_ACTION_PCT,
+    defaultPrice: 233,
+    costPerUnit: 6,
+    gatherSecPerUnit: 10,
+    processSecPerUnit: 5,
+    brainGatherPerUnit: SURVIVAL_RATES.BRAIN_GATHER_ACTION_PCT * 2,
+    brainProcessPerUnit: SURVIVAL_RATES.BRAIN_PROCESS_ACTION_PCT,
+    supportsHarvestCharm: false,
+    supportsForeman: true,
+    supportsAutoProcess: true,
+    requiresWorldSwitch: false,
+    autofarmBlocked: true,
+    guideUrl: '/guides/jobs/smelting',
+  },
+  {
+    id: 'kitchen',
+    name: 'ครัว & ส่งอาหาร NPC',
+    en: 'KITCHEN',
+    badge: 'Kebab / Pita · 1,500',
+    currency: 'RD',
+    icon: 'drumstick',
+    spec: 'Doner 2,500 = 4 ชิ้น (ต้นทุน 625/ชิ้น) · NPC สุ่มรับ Kebab/Pita 2–4 ชิ้น',
+    unitLabel: 'ชิ้น',
+    unitKg: 0.3,
+    defaultPrice: 1500,
+    costPerUnit: 625,
+    gatherSecPerUnit: 45, // 180s / 4 pcs
+    processSecPerUnit: 15,
+    brainGatherPerUnit: 0.15,
+    brainProcessPerUnit: 0.1,
+    supportsHarvestCharm: false,
+    supportsForeman: false,
+    supportsAutoProcess: false,
+    requiresWorldSwitch: false,
+    autofarmBlocked: false,
+    guideUrl: '/guides/jobs/kitchen',
+  },
+  {
+    id: 'dealer',
+    name: 'กัญชา & The Dealer (Pack A)',
+    en: 'BLACK MONEY',
+    badge: 'งานดำ · +5% เรท (1.5.1)',
+    currency: 'Black Money',
+    icon: 'skull',
+    spec: 'Pack A: 6,600–7,400 · Pack B: 4,100–5,350 · Pack C: 3,600–4,400 (แก้ราคาได้)',
+    unitLabel: 'แพ็ค',
+    unitKg: 0.5,
+    defaultPrice: 7000,
+    costPerUnit: 400, // pot/baggie/supplies est.
+    gatherSecPerUnit: 90,
+    processSecPerUnit: 30,
+    brainGatherPerUnit: 0.2,
+    brainProcessPerUnit: 0.25,
+    supportsHarvestCharm: false,
+    supportsForeman: false,
+    supportsAutoProcess: false,
+    requiresWorldSwitch: false,
+    autofarmBlocked: false,
+    guideUrl: '/guides/jobs/drug-dealing',
   },
 ];
 
-const capacities = [
-  { kg: PLAYER_SAFE_CARRY_KG, label: `กระเป๋าปลอดภัย (${PLAYER_SAFE_CARRY_KG} kg)` },
-  ...VEHICLE_TIERS.map((v) => ({ kg: v.trunkKg, label: `${v.label}` })),
+const truckPresets = [
+  { kg: 60, label: 'รถเล็ก', sub: 'Bison / Gburrito' },
+  { kg: 120, label: 'รถกลาง', sub: 'Freecrawler / Surfer' },
+  { kg: 150, label: 'รถใหญ่', sub: 'Kamacho' },
+  { kg: 300, label: 'Overland', sub: 'Hauler Kit / 300kg' },
+];
+
+const bagPresets = [
+  { kg: PLAYER_MAX_CARRY_KG, label: '30 kg', sub: 'เริ่มต้น' },
+  { kg: PLAYER_QUEST_MAX_CARRY_KG, label: '38 kg', sub: 'Quest Max (1.5.3)' },
+  { kg: PLAYER_QUEST_MAX_CARRY_KG + EXTRA_BACKPACK_MAX_BONUS_KG, label: '44 kg', sub: '+Extra 6kg' },
 ];
 ---
 
-<section id="calculator" class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 border-t border-line">
-  <div class="space-y-3">
-    <p class="font-mono text-xs font-semibold tracking-[0.2em] text-mint uppercase">// FARMING ROI CALCULATOR</p>
-    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-      คำนวณกำไรต่อรอบก่อนออกวิ่งงาน
-    </h2>
-    <p class="text-sm text-textSoft max-w-2xl leading-relaxed">
-      เลือกงาน ความจุท้ายรถ และจำนวนรอบ ระบบจะคำนวณรายได้ ค่าน้ำมัน และเวลาให้ทันที
-    </p>
+<section id="calculator" class="relative mx-auto max-w-6xl space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <div>
+      <p class="font-mono text-xs font-semibold tracking-[0.18em] text-mint uppercase">// PATCH 1.5.15 META ROI CALCULATOR</p>
+      <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight mt-1">
+        คำนวณกำไรต่อรอบ &amp; อัตราทำเงินต่อชั่วโมง
+      </h3>
+      <p class="text-xs sm:text-sm text-textSoft mt-1">
+        รองรับรถ <strong class="text-white">Overland 300 KG</strong>, กระเป๋าสูงสุด <strong class="text-white">44 KG</strong>, บัฟ <strong class="text-white">Harvest Charm x2 / Foreman +50% / Auto Process</strong> และปรับราคาตลาดเองได้
+      </p>
+    </div>
   </div>
 
-  <div class="mt-10 grid gap-6 lg:grid-cols-5 items-start">
+  <div class="grid gap-6 lg:grid-cols-5 items-start">
     <!-- Controls (3 cols) -->
-    <div class="flex flex-col gap-6 rounded-2xl border border-line bg-card/80 p-6 backdrop-blur-md lg:col-span-3 shadow-neon-card">
-      
+    <div class="flex flex-col gap-6 rounded-2xl border border-line bg-card/85 p-5 sm:p-6 backdrop-blur-md lg:col-span-3 shadow-neon-card">
+
       <!-- 01: Job Selection -->
-      <div>
-        <span class="font-mono text-xs font-semibold tracking-[0.2em] text-textMuted uppercase block mb-3">
-          01 · เลือกงาน
+      <div class="space-y-2.5">
+        <span class="font-mono text-xs font-semibold tracking-wider text-textMuted uppercase block">
+          01 · เลือกสายงาน (ขาว / ดำ)
         </span>
-        <div class="grid gap-3 sm:grid-cols-2" id="calcJobList">
+        <div class="grid gap-2.5 sm:grid-cols-2" id="calcJobList">
           {jobs.map((j, i) => (
             <button
               type="button"
-              class={`calc-job-btn flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
+              class={`calc-job-btn flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                 i === 0
-                  ? 'border-mint bg-mint/10 shadow-[0_0_24px_-8px_rgba(69,242,180,0.5)] active'
+                  ? 'border-mint bg-mint/10 active'
                   : 'border-line bg-paper/60 hover:border-mint/40 text-textSoft'
               }`}
               data-job-id={j.id}
             >
-              <span class="calc-job-icon grid size-10 shrink-0 place-items-center rounded-lg border border-mint/30 bg-mint/10 text-mint">
-                <CyberIcon name={j.icon} class="size-5" />
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-mint/25 bg-mint/10 text-mint">
+                <CyberIcon name={j.icon} class="size-4" />
               </span>
-              <span class="flex flex-col">
-                <span class="font-semibold text-white">
-                  {j.name}{' '}
-                  <span class="font-mono text-[10px] tracking-widest text-textMuted">{j.en}</span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center justify-between gap-1">
+                  <span class="font-semibold text-sm text-white truncate">{j.name}</span>
+                  <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-card border border-lineSubtle text-mint shrink-0">
+                    {j.currency === 'Black Money' ? 'เงินดำ' : 'RD'}
+                  </span>
                 </span>
-                <span class="mt-1 text-xs leading-relaxed text-textSoft">{j.spec}</span>
+                <span class="mt-0.5 block text-[11px] leading-snug text-textMuted line-clamp-2">{j.spec}</span>
               </span>
             </button>
           ))}
         </div>
       </div>
 
-      <!-- 02: Trunk Capacity & Custom Weight -->
-      <div class="space-y-3">
+      <!-- 02: Truck & Bag Capacity -->
+      <div class="space-y-3 pt-2 border-t border-lineSubtle/70">
         <div class="flex items-center justify-between">
-          <span class="font-mono text-xs font-semibold tracking-[0.2em] text-textMuted uppercase">
-            02 · ความจุท้ายรถ & สัมภาระ
+          <span class="font-mono text-xs font-semibold tracking-wider text-textMuted uppercase">
+            02 · รถฟาร์ม + กระเป๋า (หัก Buffer {TRADING_BUFFER_KG} kg)
           </span>
           <span class="font-mono text-xs text-mint">
-            คำนวณที่: <strong id="calcCurrentCapDisplay" class="text-white font-bold">120</strong> kg
+            ขนสุทธิ: <strong id="calcCurrentCapDisplay" class="text-white font-bold">148</strong> kg/รอบ
           </span>
         </div>
 
-        <!-- 4 Preset Quick Buttons -->
-        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {capacities.map((c) => (
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {truckPresets.map((t) => (
             <button
               type="button"
-              class={`calc-cap-btn rounded-xl border px-3 py-3 text-center transition-all ${
-                c.kg === 120
-                  ? 'border-mint bg-mint/10 text-mint font-bold active shadow-[0_0_15px_rgba(69,242,180,0.2)]'
-                  : 'border-line bg-paper/60 text-textSoft hover:border-mint/40 hover:text-white font-medium'
+              class={`calc-truck-btn rounded-xl border px-3 py-2.5 text-center transition-all cursor-pointer ${
+                t.kg === 120
+                  ? 'border-mint bg-mint/10 text-mint font-bold active'
+                  : 'border-line bg-paper/60 text-textSoft hover:border-mint/40 hover:text-white'
               }`}
-              data-capacity={c.kg}
+              data-truck-kg={t.kg}
             >
-              <span class="block font-mono text-base font-bold text-white">{c.kg} kg</span>
-              <span class="mt-0.5 block text-[11px] text-textMuted">{c.label.split(' ')[0]}</span>
+              <span class="block font-mono text-sm font-bold text-white">{t.kg} kg</span>
+              <span class="block text-[10px] text-textMuted truncate">{t.sub}</span>
             </button>
           ))}
         </div>
 
-        <!-- Custom Weight Input: User can type ANY number directly! -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-3 rounded-xl border border-line bg-paper/60 hover:border-mint/40 transition-colors">
-          <label for="calcCustomCapInput" class="text-xs font-mono text-slate-200 flex items-center gap-1.5 shrink-0 font-medium">
-            <CyberIcon name="wrench" class="size-3.5 text-mint" />
-            <span>หรือระบุความจุเอง (กก.):</span>
+        <div class="grid grid-cols-3 gap-2">
+          {bagPresets.map((b) => (
+            <button
+              type="button"
+              class={`calc-bag-btn rounded-xl border px-2.5 py-2 text-center transition-all cursor-pointer ${
+                b.kg === PLAYER_QUEST_MAX_CARRY_KG
+                  ? 'border-amber-400/70 bg-amber-500/10 text-amber-300 font-bold active'
+                  : 'border-line bg-paper/60 text-textSoft hover:border-amber-400/40'
+              }`}
+              data-bag-kg={b.kg}
+            >
+              <span class="block font-mono text-xs font-bold text-white">กระเป๋า {b.label}</span>
+              <span class="block text-[10px] text-textMuted">{b.sub}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- 03: Meta Buffs (Patch 1.5.15) -->
+      <div class="space-y-2.5 pt-2 border-t border-lineSubtle/70">
+        <span class="font-mono text-xs font-semibold tracking-wider text-textMuted uppercase block">
+          03 · บัฟ &amp; โหมดการเล่น (Patch 1.5.15)
+        </span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-xs">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-line bg-paper/60 hover:border-mint/40 cursor-pointer select-none">
+            <input type="checkbox" id="buffHarvestCharm" class="accent-mint size-4 rounded" />
+            <span class="min-w-0">
+              <strong class="block text-white text-xs">Harvest Charm</strong>
+              <span class="text-[10px] text-textMuted">เก็บของ x2 (ไว 2 เท่า)</span>
+            </span>
           </label>
-          <div class="relative flex-1">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-line bg-paper/60 hover:border-mint/40 cursor-pointer select-none">
+            <input type="checkbox" id="buffForeman" class="accent-mint size-4 rounded" />
+            <span class="min-w-0">
+              <strong class="block text-white text-xs">Foreman Whistle</strong>
+              <span class="text-[10px] text-textMuted">โพรไว +50% &amp; ลดเครียด</span>
+            </span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-line bg-paper/60 hover:border-amber-400/50 cursor-pointer select-none">
+            <input type="checkbox" id="buffAutoProcess" class="accent-amber-400 size-4 rounded" />
+            <span class="min-w-0">
+              <strong class="block text-amber-300 text-xs">Auto Process</strong>
+              <span class="text-[10px] text-textMuted">Overland 300kg (-2,500/งาน)</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 04: Editable Market Price & Runs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-lineSubtle/70">
+        <div class="space-y-1.5">
+          <label for="calcPriceInput" class="font-mono text-xs font-semibold text-textMuted uppercase block">
+            04 · ราคาขายต่อหน่วย (แก้ตามตลาดได้)
+          </label>
+          <div class="relative">
             <input
               type="number"
-              id="calcCustomCapInput"
+              id="calcPriceInput"
               min="1"
-              max="2000"
-              value="120"
-              placeholder="พิมพ์ตัวเลขน้ำหนัก เช่น 60, 75, 90, 120, 135, 150..."
-              class="w-full rounded-lg border border-line bg-paper/90 px-3.5 py-2 font-mono text-xs sm:text-sm text-white placeholder:text-textMuted focus:border-mint focus:outline-none focus:ring-1 focus:ring-mint transition-all pr-12"
+              max="1000000"
+              value="479"
+              class="w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 font-mono text-sm text-white focus:border-mint focus:outline-none pr-20"
             />
-            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mint font-bold pointer-events-none">kg</span>
+            <span id="calcPriceCurrency" class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-mint font-bold">RD/กล่อง</span>
           </div>
-          <span class="text-[11px] font-mono text-textMuted hidden lg:inline">
-            (ใส่เลขเผื่อพื้นที่ขนของไปโพรได้เอง)
-          </span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="font-semibold text-textMuted uppercase">05 · จำนวนรอบ</span>
+            <strong class="text-mint"><span id="calcRunsDisplay">3</span> รอบ</strong>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" id="calcRunsMinus" class="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-paper text-white hover:border-mint cursor-pointer">-</button>
+            <input type="range" id="calcRunsSlider" min="1" max="10" value="3" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-mint" />
+            <button type="button" id="calcRunsPlus" class="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-paper text-white hover:border-mint cursor-pointer">+</button>
+          </div>
         </div>
       </div>
-
-      <!-- 03: Runs count -->
-      <div>
-        <div class="flex items-center justify-between mb-3">
-          <span class="font-mono text-xs font-semibold tracking-[0.2em] text-textMuted uppercase">
-            03 · จำนวนรอบที่ต้องการวิ่ง
-          </span>
-          <span class="font-mono text-xs text-mint font-bold"><span id="calcRunsDisplay">3</span> รอบ</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <button
-            type="button"
-            id="calcRunsMinus"
-            class="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-paper text-white hover:border-mint transition-colors"
-          >
-            -
-          </button>
-          <input
-            type="range"
-            id="calcRunsSlider"
-            min="1"
-            max="10"
-            value="3"
-            class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-mint"
-          />
-          <button
-            type="button"
-            id="calcRunsPlus"
-            class="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-paper text-white hover:border-mint transition-colors"
-          >
-            +
-          </button>
-        </div>
-      </div>
-
     </div>
 
     <!-- Live Output Summary (2 cols) -->
-    <div class="flex flex-col rounded-2xl border border-line bg-paper/90 p-6 backdrop-blur-md lg:col-span-2 shadow-neon-card relative overflow-hidden">
-      <div class="flex items-center justify-between pb-4 border-b border-lineSubtle">
+    <div class="flex flex-col rounded-2xl border border-line bg-paper/90 p-5 sm:p-6 backdrop-blur-md lg:col-span-2 shadow-neon-card space-y-5">
+      <div class="flex items-center justify-between pb-3.5 border-b border-lineSubtle">
         <span class="font-mono text-xs font-bold text-mint tracking-wider flex items-center gap-1.5">
           <CyberIcon name="trending-up" class="size-4" />
-          ESTIMATED EARNINGS
+          <span>META ROI SUMMARY</span>
         </span>
         <button
           type="button"
           id="calcCopyBtn"
-          class="inline-flex items-center gap-1.5 text-xs font-mono text-textMuted hover:text-mint transition-colors"
+          class="inline-flex items-center gap-1.5 text-xs font-mono text-textMuted hover:text-mint transition-colors cursor-pointer"
         >
           <CyberIcon name="copy" class="size-3.5" />
           <span id="calcCopyText">คัดลอกสรุป</span>
         </button>
       </div>
 
-      <div class="py-5 space-y-4">
-        <div>
-          <span class="text-xs font-mono text-textMuted block">กำไรสุทธิโดยประมาณ</span>
-          <strong id="calcNetProfit" class="font-mono tabular-nums text-4xl sm:text-5xl font-extrabold text-mint drop-shadow-[0_0_15px_rgba(69,242,180,0.35)] block mt-1">
-            129,960 RD
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-xl bg-card/70 border border-mint/25 col-span-2">
+          <span class="text-[11px] font-mono text-textMuted block">กำไรสุทธิรวม (Net Profit)</span>
+          <strong id="calcNetProfit" class="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-mint block mt-0.5">
+            0 RD
           </strong>
         </div>
-
-        <dl class="space-y-2.5 pt-2 border-t border-lineSubtle font-mono tabular-nums text-xs">
-          <div class="flex justify-between">
-            <dt class="text-textMuted">รายได้รวม (Gross):</dt>
-            <dd id="calcGross" class="text-white font-bold">136,800 RD</dd>
-          </div>
-          <div class="flex justify-between">
-            <dt class="text-textMuted">เผื่อค่าใช้จ่าย/เครื่องมือ (~5% ประมาณการ):</dt>
-            <dd id="calcCost" class="text-rose-400">-6,840 RD</dd>
-          </div>
-          <div class="flex justify-between">
-            <dt class="text-textMuted">ของที่จุได้ต่อรอบ:</dt>
-            <dd id="calcUnits" class="text-slate-200">120 กล่อง / รอบ</dd>
-          </div>
-          <div class="flex justify-between">
-            <dt class="text-textMuted">เวลาโดยประมาณ:</dt>
-            <dd id="calcDuration" class="text-amber-300 font-bold">1 ชม. 0 นาที</dd>
-          </div>
-        </dl>
-
-        <!-- Brain meter alert -->
-        <div id="calcBrainBox" class="p-3.5 rounded-xl border border-line bg-card/60 space-y-2 text-xs">
-          <div class="flex items-center justify-between font-mono tabular-nums">
-            <span class="flex items-center gap-1.5 text-textSoft">
-              <CyberIcon name="brain" class="size-3.5 text-purple-300" />
-              <span>ความล้าสมองต่อการวิ่งทั้งหมด:</span>
-            </span>
-            <span id="calcBrainVal" class="font-bold text-mint">0%</span>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
-            <div id="calcBrainBar" class="h-full bg-mint rounded-full transition-all duration-300" style="width: 24%"></div>
-          </div>
-          <p id="calcBrainTip" class="text-[11px] text-textMuted leading-relaxed">
-            ระดับสมองปลอดภัย ทำงานต่อเนื่องได้ตามปกติ (ในเกมไม่มีเตือนช่วง 70-80% · แตะ 100% สลบทันที)
-          </p>
+        <div class="p-3 rounded-xl bg-card/60 border border-line">
+          <span class="text-[10px] font-mono text-textMuted block">อัตราทำเงิน / ชม.</span>
+          <strong id="calcHourlyRate" class="font-mono tabular-nums text-base font-bold text-amber-300 block mt-0.5">0 / ชม.</strong>
+        </div>
+        <div class="p-3 rounded-xl bg-card/60 border border-line">
+          <span class="text-[10px] font-mono text-textMuted block">เวลาใช้จริงรวม</span>
+          <strong id="calcDuration" class="font-mono tabular-nums text-base font-bold text-white block mt-0.5">0 นาที</strong>
         </div>
       </div>
 
-      <div class="mt-auto pt-4 border-t border-lineSubtle text-center">
-        <a href="/guides/jobs/white" class="inline-flex items-center gap-1.5 text-xs font-mono text-mint hover:underline font-bold">
-          <span>เจาะลึก {WHITE_JOBS_COUNT} อาชีพงานขาว</span>
+      <dl class="space-y-2 pt-2 border-t border-lineSubtle font-mono tabular-nums text-xs">
+        <div class="flex justify-between">
+          <dt class="text-textMuted">รายได้รวม (Gross):</dt>
+          <dd id="calcGross" class="text-white font-bold">0 RD</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-textMuted">ต้นทุนอุปกรณ์ / Hauler Kit:</dt>
+          <dd id="calcCost" class="text-rose-400">-0 RD</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-textMuted">ปริมาณขนได้ต่อรอบ:</dt>
+          <dd id="calcUnits" class="text-slate-200">0 / รอบ</dd>
+        </div>
+      </dl>
+
+      <!-- Brain Meter -->
+      <div class="p-3.5 rounded-xl border border-line bg-card/60 space-y-2 text-xs">
+        <div class="flex items-center justify-between font-mono tabular-nums">
+          <span class="flex items-center gap-1.5 text-textSoft">
+            <CyberIcon name="brain" class="size-3.5 text-purple-300" />
+            <span>ความล้าสมองรวม:</span>
+          </span>
+          <span id="calcBrainVal" class="font-bold text-mint">0%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+          <div id="calcBrainBar" class="h-full bg-mint rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+        <p id="calcBrainTip" class="text-[11px] text-textMuted leading-relaxed"></p>
+      </div>
+
+      <!-- Contextual Patch 1.5.15 Rules Pill -->
+      <div id="calcRuleNotes" class="p-3 rounded-xl border border-lineSubtle bg-card/40 text-[11px] font-mono text-slate-300 space-y-1"></div>
+
+      <div class="pt-3 border-t border-lineSubtle text-center">
+        <a id="calcGuideLink" href="/guides/jobs/woodcutting" class="inline-flex items-center gap-1.5 text-xs font-mono text-mint hover:underline font-bold">
+          <span>เปิดคู่มือฉบับเต็มของงานนี้</span>
           <span>➔</span>
         </a>
       </div>
@@ -282,194 +434,221 @@ const capacities = [
     const { signal } = profitCalcAbort;
 
     const payloadEl = document.getElementById('profitCalcJobsPayload');
-    const parsedJobs: Array<{
-      id: string;
-      name: string;
-      en: string;
-      unitLabel: string;
-      unitKg: number;
-      unitPrice: number;
-      minsPerPiece: number;
-      brainPerPiece: number;
-    }> = payloadEl?.textContent ? JSON.parse(payloadEl.textContent) : [];
+    if (!payloadEl) return;
 
-    const jobsMap = Object.fromEntries(parsedJobs.map((j) => [j.id, j]));
+    type JobSpec = {
+      id: string; name: string; en: string; currency: string; unitLabel: string;
+      unitKg: number; defaultPrice: number; costPerUnit: number;
+      gatherSecPerUnit: number; processSecPerUnit: number;
+      brainGatherPerUnit: number; brainProcessPerUnit: number;
+      supportsHarvestCharm: boolean; supportsForeman: boolean; supportsAutoProcess: boolean;
+      requiresWorldSwitch: boolean; autofarmBlocked: boolean; guideUrl: string;
+    };
+
+    const jobsList: JobSpec[] = JSON.parse(payloadEl.textContent || '[]');
+    const jobsMap = Object.fromEntries(jobsList.map((j) => [j.id, j]));
 
     const jobBtns = document.querySelectorAll('.calc-job-btn');
-    const capBtns = document.querySelectorAll('.calc-cap-btn');
-    const customCapInput = document.getElementById('calcCustomCapInput') as HTMLInputElement | null;
-    const currentCapDisplay = document.getElementById('calcCurrentCapDisplay');
+    const truckBtns = document.querySelectorAll('.calc-truck-btn');
+    const bagBtns = document.querySelectorAll('.calc-bag-btn');
+    const chkHarvest = document.getElementById('buffHarvestCharm') as HTMLInputElement | null;
+    const chkForeman = document.getElementById('buffForeman') as HTMLInputElement | null;
+    const chkAuto = document.getElementById('buffAutoProcess') as HTMLInputElement | null;
+    const priceInput = document.getElementById('calcPriceInput') as HTMLInputElement | null;
+    const priceCurrency = document.getElementById('calcPriceCurrency');
     const runsSlider = document.getElementById('calcRunsSlider') as HTMLInputElement | null;
-    const runsDisplay = document.getElementById('calcRunsDisplay');
     const runsMinus = document.getElementById('calcRunsMinus');
     const runsPlus = document.getElementById('calcRunsPlus');
+    const runsDisplay = document.getElementById('calcRunsDisplay');
+    const capDisplay = document.getElementById('calcCurrentCapDisplay');
 
-    const outNet = document.getElementById('calcNetProfit');
-    const outGross = document.getElementById('calcGross');
-    const outCost = document.getElementById('calcCost');
-    const outUnits = document.getElementById('calcUnits');
-    const outDuration = document.getElementById('calcDuration');
-    const outBrainVal = document.getElementById('calcBrainVal');
-    const outBrainBar = document.getElementById('calcBrainBar');
-    const outBrainTip = document.getElementById('calcBrainTip');
+    const elNet = document.getElementById('calcNetProfit');
+    const elHourly = document.getElementById('calcHourlyRate');
+    const elDuration = document.getElementById('calcDuration');
+    const elGross = document.getElementById('calcGross');
+    const elCost = document.getElementById('calcCost');
+    const elUnits = document.getElementById('calcUnits');
+    const elBrainVal = document.getElementById('calcBrainVal');
+    const elBrainBar = document.getElementById('calcBrainBar');
+    const elBrainTip = document.getElementById('calcBrainTip');
+    const elRuleNotes = document.getElementById('calcRuleNotes');
+    const elGuideLink = document.getElementById('calcGuideLink') as HTMLAnchorElement | null;
     const copyBtn = document.getElementById('calcCopyBtn');
     const copyText = document.getElementById('calcCopyText');
 
-    if (!jobBtns.length) return;
+    let selectedJobId = jobsList[0]?.id || 'wood';
+    let truckKg = 120;
+    let bagKg = 38;
+    let runs = 3;
 
-    let curJobId = parsedJobs[0]?.id || 'pork';
-    let curCap = parseFloat(customCapInput?.value || '120') || 120;
-    let curRuns = parseInt(runsSlider?.value || '3', 10) || 3;
+    const fmt = (n: number) => Math.round(n).toLocaleString('th-TH');
 
-    function computeStats() {
-      const job = jobsMap[curJobId] || parsedJobs[0];
-      const unitsPerRun = job && job.unitKg > 0 ? Math.floor(curCap / job.unitKg) : 0;
-      const totalUnits = unitsPerRun * curRuns;
-      const gross = totalUnits * (job?.unitPrice || 0);
-      const cost = gross * 0.05;
-      const net = gross - cost;
-      const totalMinutes = Math.round(totalUnits * (job?.minsPerPiece || 0.2));
-      const passiveBrain = totalMinutes * 0.42;
-      const brain = Math.round(totalUnits * (job?.brainPerPiece || 0.25) + passiveBrain);
-      return { job, unitsPerRun, gross, cost, net, totalMinutes, brain };
+    function syncBuffAvailability(job: JobSpec) {
+      if (chkHarvest) {
+        chkHarvest.disabled = !job.supportsHarvestCharm;
+        if (!job.supportsHarvestCharm) chkHarvest.checked = false;
+      }
+      if (chkForeman) {
+        chkForeman.disabled = !job.supportsForeman;
+        if (!job.supportsForeman) chkForeman.checked = false;
+      }
+      if (chkAuto) {
+        const allowAuto = job.supportsAutoProcess && truckKg >= 300;
+        chkAuto.disabled = !allowAuto;
+        if (!allowAuto) chkAuto.checked = false;
+      }
     }
 
-    function calculate() {
-      const { job, unitsPerRun, gross, cost, net, totalMinutes, brain } = computeStats();
+    function recalc() {
+      const job = jobsMap[selectedJobId];
       if (!job) return;
+      syncBuffAvailability(job);
 
-      if (outNet) outNet.textContent = `${Math.round(net).toLocaleString('en-US')} RD`;
-      if (outGross) outGross.textContent = `${Math.round(gross).toLocaleString('en-US')} RD`;
-      if (outCost) outCost.textContent = `-${Math.round(cost).toLocaleString('en-US')} RD`;
-      if (outUnits) outUnits.textContent = `${unitsPerRun} ${job.unitLabel} / รอบ`;
+      const safeBagKg = Math.max(0, bagKg - 10);
+      const totalSafeKg = truckKg + safeBagKg;
+      const unitsPerRun = Math.max(1, Math.floor(totalSafeKg / job.unitKg));
+      const totalUnits = unitsPerRun * runs;
 
-      const h = Math.floor(totalMinutes / 60);
-      const m = totalMinutes % 60;
-      if (outDuration) outDuration.textContent = h > 0 ? `${h} ชม. ${m} นาที` : `${m} นาที`;
+      const unitPrice = Math.max(1, Number(priceInput?.value || job.defaultPrice));
+      const useHarvest = Boolean(chkHarvest?.checked && job.supportsHarvestCharm);
+      const useForeman = Boolean(chkForeman?.checked && job.supportsForeman);
+      const useAuto = Boolean(chkAuto?.checked && job.supportsAutoProcess && truckKg >= 300);
 
-      if (outBrainVal) {
-        outBrainVal.textContent = `${brain}%`;
-        outBrainVal.className = brain >= 100
-          ? 'font-bold text-danger'
-          : brain >= 50
-            ? 'font-bold text-amber-300'
-            : 'font-bold text-mint';
+      const gross = totalUnits * unitPrice;
+      const autoRepairCost = useAuto ? runs * 2500 : 0; // 1 Hauler durability pt = 2,500 IC
+      const totalCost = totalUnits * job.costPerUnit + autoRepairCost;
+      const net = gross - totalCost;
+
+      const gatherSec = (job.gatherSecPerUnit * (useHarvest ? 0.5 : 1)) * totalUnits;
+      const processSec = useAuto
+        ? 0 // Machine runs asynchronously while you do other things
+        : (job.processSecPerUnit * (useForeman ? 0.5 : 1)) * totalUnits;
+      const travelSec = runs * 240; // ~4 min avg drive/load per loop
+      const totalMins = Math.max(1, Math.round((gatherSec + processSec + travelSec) / 60));
+      const hourlyRate = totalMins > 0 ? (net / totalMins) * 60 : 0;
+
+      // Brain fatigue calculation
+      const brainGather = (job.brainGatherPerUnit * (useHarvest ? 0.5 : 1)) * totalUnits;
+      const brainProcess = useAuto
+        ? 0
+        : (job.brainProcessPerUnit * (useForeman ? 0.65 : 1)) * totalUnits;
+      const brainPassive = totalMins * 0.42;
+      const totalBrain = Math.round(brainGather + brainProcess + brainPassive);
+
+      if (capDisplay) capDisplay.textContent = String(totalSafeKg);
+      if (runsDisplay) runsDisplay.textContent = String(runs);
+      if (priceCurrency) priceCurrency.textContent = `${job.currency === 'Black Money' ? 'ดำ' : 'RD'}/${job.unitLabel}`;
+      if (elNet) elNet.textContent = `${fmt(net)} ${job.currency}`;
+      if (elHourly) elHourly.textContent = `${fmt(hourlyRate)} / ชม.`;
+      if (elGross) elGross.textContent = `${fmt(gross)} ${job.currency}`;
+      if (elCost) elCost.textContent = `-${fmt(totalCost)} RD`;
+      if (elUnits) elUnits.textContent = `${fmt(unitsPerRun)} ${job.unitLabel} / รอบ`;
+
+      if (elDuration) {
+        const hrs = Math.floor(totalMins / 60);
+        const mins = totalMins % 60;
+        elDuration.textContent = hrs > 0 ? `${hrs} ชม. ${mins} นาที` : `${mins} นาที`;
       }
-      if (outBrainBar) {
-        outBrainBar.style.width = `${Math.min(100, brain)}%`;
-        if (brain >= 100) {
-          outBrainBar.className = 'h-full bg-danger rounded-full transition-all duration-300 shadow-[0_0_10px_#ff4d6d]';
-          if (outBrainTip) outBrainTip.textContent = 'วิกฤต: สมองสะสมแตะ 100%+ ระหว่างจำนวนรอบนี้! ตัวละครจะสลบทันทีที่ 100% ต้องแบ่งแวะรีหัวที่บาร์เขียวหรืออู่ช่างระหว่างรอบ';
-        } else if (brain >= 50) {
-          outBrainBar.className = 'h-full bg-amber-400 rounded-full transition-all duration-300';
-          if (outBrainTip) outBrainTip.textContent = 'ควรแวะรีหัวที่บาร์เขียวหรืออู่ช่างให้เหลือ 0% ก่อนเริ่มวิ่งชุดถัดไป (ในเกมไม่มีอาการเตือนช่วง 70-80%)';
-        } else {
-          outBrainBar.className = 'h-full bg-mint rounded-full transition-all duration-300';
-          if (outBrainTip) outBrainTip.textContent = 'ระดับสมองปลอดภัย วิ่งต่อเนื่องได้ (ตัวละครจะสลบทันทีเมื่อแตะ 100% โดยไม่มีเตือนล่วงหน้า)';
-        }
+
+      if (elBrainVal) {
+        elBrainVal.textContent = `${totalBrain}%`;
+        elBrainVal.className = totalBrain >= 100 ? 'font-bold text-rose-400' : totalBrain >= 70 ? 'font-bold text-amber-300' : 'font-bold text-mint';
       }
-    }
+      if (elBrainBar) {
+        elBrainBar.style.width = `${Math.min(100, totalBrain)}%`;
+        elBrainBar.className = `h-full rounded-full transition-all duration-300 ${totalBrain >= 100 ? 'bg-rose-500' : totalBrain >= 70 ? 'bg-amber-400' : 'bg-mint'}`;
+      }
+      if (elBrainTip) {
+        elBrainTip.textContent = totalBrain >= 100
+          ? '⚠️ ความล้าเกิน 100% — ต้องแวะรีหัวที่บาร์/Mechanic Plaza หรือพก Cannabix Roll / Chocolate Bar ระหว่างรอบ'
+          : totalBrain >= 70
+            ? '⚡ ใกล้ถึงจุดเสี่ยง แนะนำพก Cannabix Roll หรือ Chocolate Bar ไว้ลดเครียดกลางทาง'
+            : '✅ ระดับสมองปลอดภัย วิ่งครบทุกเที่ยวได้สบาย';
+      }
 
-    function setCapacity(cap: number, updateInput = true) {
-      curCap = Math.max(0, cap);
-      if (currentCapDisplay) currentCapDisplay.textContent = String(curCap);
-      if (updateInput && customCapInput) customCapInput.value = String(curCap);
+      if (elRuleNotes) {
+        const notes: string[] = [];
+        if (job.requiresWorldSwitch) notes.push('• บังคับกดย้ายเวิร์ล [L] ก่อนเริ่มฟาร์ม (Patch 1.5.13/1.5.15)');
+        if (job.autofarmBlocked) notes.push('• งานนี้ใช้ Autofarm Permit ไม่ได้');
+        if (job.supportsAutoProcess && truckKg < 300) notes.push('• เลือกรถ 300 kg (Overland) เพื่อเปิดโหมด Auto Process');
+        if (useAuto) notes.push('• Auto Process: คิดค่าซ่อม Hauler Kit 2,500 IC/รอบ และตัดเวลายืนโพรเสสออก');
+        if (notes.length === 0) notes.push('• เคล็ดลับ: กดรับสวัสดิการฟรี F4 > Gifts เพื่อรับรถ Bison 60kg + Painkiller x50');
+        elRuleNotes.innerHTML = notes.map((n) => `<div>${n}</div>`).join('');
+      }
 
-      capBtns.forEach((b) => {
-        const btnCap = parseFloat(b.getAttribute('data-capacity') || '0');
-        if (btnCap === curCap) {
-          b.classList.remove('border-line', 'bg-paper/60', 'text-textSoft', 'font-medium');
-          b.classList.add('border-mint', 'bg-mint/10', 'text-mint', 'font-bold', 'shadow-[0_0_15px_rgba(69,242,180,0.2)]', 'active');
-        } else {
-          b.classList.remove('border-mint', 'bg-mint/10', 'text-mint', 'font-bold', 'shadow-[0_0_15px_rgba(69,242,180,0.2)]', 'active');
-          b.classList.add('border-line', 'bg-paper/60', 'text-textSoft', 'font-medium');
-        }
-      });
-
-      calculate();
+      if (elGuideLink) elGuideLink.href = job.guideUrl;
     }
 
     jobBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-job-id') || 'wood';
+        selectedJobId = id;
+        const job = jobsMap[id];
+        if (priceInput && job) priceInput.value = String(job.defaultPrice);
         jobBtns.forEach((b) => {
-          b.classList.remove('border-mint', 'bg-mint/10', 'shadow-[0_0_24px_-8px_rgba(69,242,180,0.5)]', 'active');
-          b.classList.add('border-line', 'bg-paper/60', 'text-textSoft');
+          const active = b === btn;
+          b.className = active
+            ? 'calc-job-btn flex items-start gap-3 rounded-xl border border-mint bg-mint/10 p-3.5 text-left transition-all cursor-pointer active'
+            : 'calc-job-btn flex items-start gap-3 rounded-xl border border-line bg-paper/60 hover:border-mint/40 text-textSoft p-3.5 text-left transition-all cursor-pointer';
         });
-        btn.classList.remove('border-line', 'bg-paper/60', 'text-textSoft');
-        btn.classList.add('border-mint', 'bg-mint/10', 'shadow-[0_0_24px_-8px_rgba(69,242,180,0.5)]', 'active');
-        curJobId = btn.getAttribute('data-job-id') || 'pork';
-        calculate();
+        recalc();
       }, { signal });
     });
 
-    capBtns.forEach((btn) => {
+    truckBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cap = parseFloat(btn.getAttribute('data-capacity') || '120');
-        setCapacity(cap, true);
+        truckKg = Number(btn.getAttribute('data-truck-kg') || 120);
+        truckBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'calc-truck-btn rounded-xl border border-mint bg-mint/10 text-mint font-bold px-3 py-2.5 text-center transition-all cursor-pointer active'
+            : 'calc-truck-btn rounded-xl border border-line bg-paper/60 text-textSoft hover:border-mint/40 hover:text-white px-3 py-2.5 text-center transition-all cursor-pointer';
+        });
+        recalc();
       }, { signal });
     });
 
-    if (customCapInput) {
-      customCapInput.addEventListener('input', () => {
-        const val = parseFloat(customCapInput.value);
-        setCapacity(isNaN(val) ? 0 : val, false);
+    bagBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bagKg = Number(btn.getAttribute('data-bag-kg') || 38);
+        bagBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'calc-bag-btn rounded-xl border border-amber-400/70 bg-amber-500/10 text-amber-300 font-bold px-2.5 py-2 text-center transition-all cursor-pointer active'
+            : 'calc-bag-btn rounded-xl border border-line bg-paper/60 text-textSoft hover:border-amber-400/40 px-2.5 py-2 text-center transition-all cursor-pointer';
+        });
+        recalc();
       }, { signal });
-    }
+    });
 
-    if (runsSlider) {
-      runsSlider.addEventListener('input', () => {
-        curRuns = parseInt(runsSlider.value, 10);
-        if (runsDisplay) runsDisplay.textContent = String(curRuns);
-        calculate();
-      }, { signal });
-    }
+    [chkHarvest, chkForeman, chkAuto].forEach((el) => el?.addEventListener('change', recalc, { signal }));
+    priceInput?.addEventListener('input', recalc, { signal });
 
-    if (runsMinus) {
-      runsMinus.addEventListener('click', () => {
-        if (curRuns > 1) {
-          curRuns--;
-          if (runsSlider) runsSlider.value = String(curRuns);
-          if (runsDisplay) runsDisplay.textContent = String(curRuns);
-          calculate();
+    runsSlider?.addEventListener('input', () => {
+      runs = Number(runsSlider.value);
+      recalc();
+    }, { signal });
+
+    runsMinus?.addEventListener('click', () => {
+      if (runs > 1) { runs--; if (runsSlider) runsSlider.value = String(runs); recalc(); }
+    }, { signal });
+
+    runsPlus?.addEventListener('click', () => {
+      if (runs < 10) { runs++; if (runsSlider) runsSlider.value = String(runs); recalc(); }
+    }, { signal });
+
+    copyBtn?.addEventListener('click', () => {
+      const job = jobsMap[selectedJobId];
+      const summary = `RUN TOWN ROI (${job?.name}): ${elNet?.textContent} | ${elHourly?.textContent} | ${runs} รอบ (${elDuration?.textContent})`;
+      navigator.clipboard.writeText(summary).then(() => {
+        if (copyText) {
+          copyText.textContent = '✓ คัดลอกแล้ว';
+          setTimeout(() => { copyText.textContent = 'คัดลอกสรุป'; }, 1800);
         }
-      }, { signal });
-    }
+      });
+    }, { signal });
 
-    if (runsPlus) {
-      runsPlus.addEventListener('click', () => {
-        if (curRuns < 10) {
-          curRuns++;
-          if (runsSlider) runsSlider.value = String(curRuns);
-          if (runsDisplay) runsDisplay.textContent = String(curRuns);
-          calculate();
-        }
-      }, { signal });
-    }
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const { job, unitsPerRun, gross, cost, net } = computeStats();
-        if (!job) return;
-        const summary = [
-          'RUN TOWN · สรุปการคำนวณกำไร',
-          `งาน: ${job.name} (${job.en})`,
-          `ความจุ: ${curCap} กก. · ${unitsPerRun} ${job.unitLabel}/รอบ · ${curRuns} รอบ`,
-          `รายได้รวม: ${Math.round(gross).toLocaleString('en-US')} RD`,
-          `เผื่อค่าใช้จ่าย/เครื่องมือ (~5%): ${Math.round(cost).toLocaleString('en-US')} RD`,
-          `กำไรสุทธิโดยประมาณ: ${Math.round(net).toLocaleString('en-US')} RD`,
-        ].join('\n');
-
-        try {
-          await navigator.clipboard.writeText(summary);
-          if (copyText) copyText.textContent = 'คัดลอกสำเร็จ!';
-          setTimeout(() => {
-            if (copyText) copyText.textContent = 'คัดลอกสรุป';
-          }, 2000);
-        } catch {}
-      }, { signal });
-    }
-
-    calculate();
+    recalc();
   }
 
   document.addEventListener('astro:page-load', initProfitCalculator);
