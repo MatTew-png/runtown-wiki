@@ -188,6 +188,31 @@ const bagPresets = [
 ---
 
 <section id="calculator" class="relative mx-auto max-w-6xl space-y-6">
+  <div class="rounded-2xl border border-dashed border-amber-400/40 bg-card/70 p-8 sm:p-10 text-center space-y-4">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider">
+      <CyberIcon name="wrench" class="size-3.5 text-amber-300" />
+      <span>UNDER MAINTENANCE · กำลังอัปเดตราคาตลาด</span>
+    </div>
+    <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight">
+      คำนวณกำไรต่อรอบ &amp; อัตราทำเงินต่อชั่วโมง
+    </h3>
+    <p class="text-xs sm:text-sm text-textSoft max-w-xl mx-auto leading-relaxed">
+      ปิดปรับปรุงชั่วคราวเพื่ออัปเดตฐานข้อมูล <strong class="text-white">ราคากลางตลาดผู้เล่น (P2P) ปัจจุบัน</strong> ให้ตรงกับเมต้า Patch 1.5.15 มากที่สุด
+    </p>
+    <div class="pt-2">
+      <a
+        href="/guides/jobs/white"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-mint/40 bg-mint/10 hover:bg-mint/20 text-mint font-mono text-xs font-bold transition-colors"
+      >
+        <span>ดูคู่มือสายอาชีพทั้งหมดระหว่างรอ</span>
+        <span>➔</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="hidden" inert aria-hidden="true">
+<section class="relative mx-auto max-w-6xl space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
     <div>
       <p class="font-mono text-xs font-semibold tracking-[0.18em] text-mint uppercase">// PATCH 1.5.15 META ROI CALCULATOR</p>
@@ -422,6 +447,7 @@ const bagPresets = [
     </div>
   </div>
 </section>
+</div>
 
 <script id="profitCalcJobsPayload" type="application/json" set:html={JSON.stringify(jobs)}></script>
 
