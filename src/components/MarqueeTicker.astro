@@ -14,35 +14,75 @@ interface TickerItem {
 }
 
 const tickers: TickerItem[] = [
-  // 0. ระบบแก๊ง Headquarter
+  // 0. Patch 1.5.15 Highlight
   {
     icon: 'shield-check',
-    category: 'ระบบใหม่ล่าสุด',
-    categoryColor: 'text-amber-400 bg-amber-500/20 border-amber-500/40',
-    title: 'Headquarter แก๊ง & ครอบครัว',
-    value: 'LV.1 - LV.4 MAX (30 คน)',
-    valueColor: 'text-amber-300',
-    hint: 'ใช้ HQ Coin (+500 EXP) คลังตู้เซฟเรเบล',
+    category: 'PATCH 1.5.15',
+    categoryColor: 'text-mint bg-mint/15 border-mint/40',
+    title: 'บังคับย้ายเวิร์ล [L] ก่อนฟาร์ม',
+    value: 'หมู · ดอกไม้ · ข้าว · เหมือง · ตัดไม้',
+    valueColor: 'text-mint',
+    hint: 'พร้อมระบบจัดเรียง Inventory [T] Sort & Edit Layout',
   },
-  // 0.1 Store Robbery 5v5
+  // 0.1 Painkiller Medical Overhaul
+  {
+    icon: 'heart',
+    category: 'ระบบยาใหม่ 1.5.0',
+    categoryColor: 'text-rose-400 bg-rose-500/20 border-rose-500/40',
+    title: 'Painkiller (+40 HP) แทน Bandage',
+    value: 'หมอขาย 1,500 IC (120/วัน)',
+    valueColor: 'text-rose-300',
+    hint: 'คราฟต์ Bandage 4:1 · AED 3,500 IC · สลบ 45 นาที',
+  },
+  // 0.2 Amethyst Cayo Perico
+  {
+    icon: 'gem',
+    category: 'งานใหม่ CAYO',
+    categoryColor: 'text-purple-400 bg-purple-500/20 border-purple-500/40',
+    title: 'Amethyst Scanner & Refinery',
+    value: 'Raw Amethyst x10 + Copper Ingot x5',
+    valueColor: 'text-purple-300',
+    hint: 'สแกน 60 ม. เกาะ Cayo · ดรอป Amethyst + Steel',
+  },
+  // 0.3 Auto Process 300kg
+  {
+    icon: 'truck',
+    category: 'OVERLAND 300 KG',
+    categoryColor: 'text-amber-400 bg-amber-500/20 border-amber-500/40',
+    title: 'AUTO PROCESS & PACK + DROPBOX',
+    value: 'Hauler Kit 500,000 IC',
+    valueColor: 'text-amber-300',
+    hint: 'แปรรูปอัตโนมัติ + ส่ง Steel Process Line 300 KG+',
+  },
+  // 0.4 Store Robbery 6 Stores + Party
   {
     icon: 'swords',
-    category: 'GVG TOURNAMENT',
+    category: 'GVG & PARTY',
     categoryColor: 'text-rose-400 bg-rose-500/20 border-rose-500/40',
-    title: 'Store Robbery งัดร้านค้า 5v5',
-    value: '12:00 - 03:00 (CD 40 นาที)',
+    title: 'Store Robbery งัดร้านค้า 6 ร้าน',
+    value: 'รองรับ Party (สูงสุด 7 คน/แก๊ง)',
     valueColor: 'text-rose-300',
-    hint: 'ชิงสิทธิ์งัดร้านด้วย Breaching Kit รับ Diamond Ingot & Dirty Money',
+    hint: 'วง Playzone -30 HP/วิ · ดรอป Painkiller + Cement x5',
   },
-  // 0.2 Radio วิทยุสื่อสาร
+  // 0.5 Airdrop 6 Zones
   {
-    icon: 'radio',
-    category: 'COMMUNICATIONS',
+    icon: 'compass',
+    category: 'AIRDROP 1.5.4',
     categoryColor: 'text-cyan-400 bg-cyan-500/20 border-cyan-500/40',
-    title: 'วิทยุสื่อสาร Radio (กด O)',
-    value: 'เฉพาะหน่วยงาน & แก๊ง HQ',
+    title: 'Airdrop 16:30 · 20:30 · 23:30',
+    value: 'Gang 3 · Family/MC 2 · Citizen 1',
     valueColor: 'text-cyan-300',
-    hint: 'คราฟต์ได้ที่โต๊ะเรเบล จูนคลื่นความถี่ทางยุทธวิธี',
+    hint: 'รวม 6 โซน/รอบ · เปิดกล่อง 90 วิ · ดรอป Weapon Box Set',
+  },
+  // 0.6 Player Welfare
+  {
+    icon: 'package',
+    category: 'สวัสดิการฟรี',
+    categoryColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+    title: 'Player Welfare (Portal F4 > Gifts)',
+    value: 'รับฟรี $20,000 + รถ Bison 60kg (7 วัน)',
+    valueColor: 'text-emerald-300',
+    hint: 'แถม Painkiller x50 · AED x10 · Fixkit x5 · Kebab x10',
   },
   // 1. หมูแพ็ค
   {

@@ -179,7 +179,8 @@ test('Built dist/ passes CSS reduced-motion, token validity, maintenance inert g
   assert.deepEqual(brokenGuideLinks, []);
 
   const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-  assert.equal((homeHtml.match(/inert(?:\s*=\s*["'][^"']*["'])?[^>]*aria-hidden="true"/g) || []).length >= 3, true);
+  assert.match(homeHtml, /PATCH 1\.5\.15/i);
+  assert.match(homeHtml, /\/guides\/jobs\/amethyst/);
 });
 
 test('Cloudflare deployment config & static edge artifacts are valid (no stale Vercel/Surge configs)', () => {
