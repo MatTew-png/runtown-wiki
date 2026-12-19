@@ -17,8 +17,7 @@ updatedAt: "2026-12-19"
 
 ## 1. 📋 ข้อมูลเบื้องต้น & สิ่งที่ต้องเตรียม
 
-> [!IMPORTANT]
-> **อัปเดตล่าสุดงานขุดแร่ (Patch 1.4.31 – 1.5.13):**
+> **สำคัญ:** **อัปเดตล่าสุดงานขุดแร่ (Patch 1.4.31 – 1.5.13):**
 > - **บังคับย้ายเวิร์ล `[L]` ก่อนเริ่มฟาร์ม (Patch 1.5.13):** เมื่อเข้าสู่พื้นที่เหมืองต้องกด **`[L]` ย้ายเวิร์ล** ก่อนจึงจะเริ่มขุดหินได้
 > - **เวลาขุดเร็วขึ้นเป็น 9 วินาที/ก้อน (Patch 1.4.31):** ลดลง -1 วินาทีจากเดิม 10 วินาที
 > - **การใช้งาน `Copper Ingot` เพิ่มเติม:** ช่างซ่อมรถใช้คราฟต์ **Fixkit (กล่องซ่อม)** ได้ (Patch 1.4.52) และใช้ **5 แท่ง** ร่วมกับ `Raw Amethyst x10` ที่ **Amethyst Refinery** เพื่อหลอมเป็น `Amethyst Ingot` (Patch 1.4.57)
@@ -237,8 +236,7 @@ updatedAt: "2026-12-19"
 | **Raw Gold (ทองคำดิบ)** | <img src="/items/icons/transparent/gold_ingot.png" alt="ทองคำ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **40%** | 0.50 กก. | Gold Ingot (แท่งทอง) | **600 RD** |
 | **Diamond (เพชร)** | <img src="/items/icons/transparent/cut_diamond.png" alt="เพชร" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **1%** 💎 | 0.50 กก. | เพชรเจียระไนสำเร็จ | **10,000 RD** |
 
-> [!TIP]
-> **การคำนวณมูลค่าคาดหวัง (Expected Value per 100 Stones):**
+> **ทิป:** **การคำนวณมูลค่าคาดหวัง (Expected Value per 100 Stones):**
 > จากหิน 100 ก้อน:
 > - Copper ~60 ชิ้น x 400 RD = **24,000 RD**
 > - Gold ~40 ชิ้น x 600 RD = **24,000 RD**

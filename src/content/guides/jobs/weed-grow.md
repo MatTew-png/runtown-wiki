@@ -92,8 +92,7 @@ updatedAt: "2026-12-19"
 | **1. โพรเสส (Process)** | ลาก `Cannabis Bud` ใส่เข้าเครื่องแปรรูป | `Cannabis Bud (A/B/C)` **1 : 1** | **`Process Bud (A/B/C)` x1** *(เกรดตามวัตถุดิบ)* |
 | **2. แพ็ค (Pack)** | ดึงถุงออกมา ➔ ลาก `Process Bud` ใส่ถุง | `Process Bud (A/B/C)` **x3** + `Empty Baggie` **x1** | **`Cannabis Pack (A/B/C)` x1** *(นำไปขายที่ [The Dealer](/guides/jobs/drug-dealing))* |
 
-> [!TIP]
-> **ทางเลือกเสริม — คราฟต์ `Cannabix Roll` ไว้สูบลดความเครียด (Thread #37):**  
+> **ทิป:** **ทางเลือกเสริม — คราฟต์ `Cannabix Roll` ไว้สูบลดความเครียด (Thread #37):**  
 > เปิดกระเป๋า (`[T]`) ลาก `Rolling Paper` (ซื้อจาก Weed Shop) ผสมกับ `Processed Bud (A/B/C)` จะได้ **`Cannabix Roll`** สูบได้ 6 ครั้งต่อมวน (ใช้คู่กับ `Lighter` แล้วกด `[E]` ค้าง) ช่วยลดความเครียดได้ทุกที่: **เกรด C -30% / เกรด B -50% / เกรด A -80%**!
 
 ---

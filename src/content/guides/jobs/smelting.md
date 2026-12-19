@@ -17,8 +17,7 @@ updatedAt: "2026-12-19"
 
 ## 1. 📋 ข้อมูลเบื้องต้น & สิ่งที่ต้องเตรียม
 
-> [!IMPORTANT]
-> **อัปเดตล่าสุดงานจี่เหล็ก (Thread #53 & Patch 1.4.52):**
+> **สำคัญ:** **อัปเดตล่าสุดงานจี่เหล็ก (Thread #53 & Patch 1.4.52):**
 > - **ห้ามใช้ Autofarm Permit (Thread #53):** บัตร `Autofarm Permit` **ไม่สามารถใช้กับงานจี่เหล็ก (หลอมเหล็ก) ได้**
 > - **Steel Process Line สำหรับรถ 300 KG+ (Patch 1.4.52):** เพิ่มจุดส่ง **Process Line** สำหรับงาน Steel เฉพาะรถที่มีความจุ **300 KG ขึ้นไป** (Overland) ดูรายละเอียดใน [คู่มือ Auto Process & Pack](/guides/jobs/auto-process)
 > - **Foreman Whistle (Patch 1.4.5 / 1.4.15):** โพรเสส/หลอมเร็วขึ้น **50%** และลดความเครียดที่ได้รับ
@@ -212,8 +211,7 @@ updatedAt: "2026-12-19"
 | **เศษเหล็ก (Scrap Metal)** | <img src="/items/icons/transparent/scrap_metal.png" alt="เศษเหล็ก" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **0.25 กก.** | 10 วิ/รอบ | **2 ชิ้น/รอบ** ⚡ | **83 RD** | - | ไม่มีจุดขายโดยตรง ใช้หลอมเป็นเหล็ก |
 | **แท่งเหล็ก (Steel Ingot)** | <img src="/items/icons/transparent/steel_ingot.png" alt="แท่งเหล็ก" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **0.50 กก.** | 5 วิ/รอบ | 2:1 (เศษเหล็ก 2 ➔ เหล็ก 1) | **233 RD** | **233 - 240 RD** | ส่งจุดขาย Eco หรือขายช่าง |
 
-> [!TIP]
-> **การเปรียบเทียบผลผลิตและความคุ้มค่า:**
+> **ทิป:** **การเปรียบเทียบผลผลิตและความคุ้มค่า:**
 > - เก็บเศษเหล็ก 1 รอบ (10 วิ) ได้ 2 ชิ้น (0.50 กก.) = พอดีสำหรับหลอมเป็นแท่งเหล็ก 1 แท่ง!
 > - เวลาหลอม 5 วินาที ได้แท่งเหล็กมูลค่า **233 RD**
 > - รวมเวลาเก็บ 10 วิ + หลอม 5 วิ = **15 วินาทีต่อเงิน 233 RD** (เฉลี่ย 15.5 RD ต่อวินาที! เป็นหนึ่งในงานที่สร้างมูลค่าต่อวินาทีสูงมาก)

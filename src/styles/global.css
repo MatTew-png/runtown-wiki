@@ -127,21 +127,44 @@ body {
   color: #45f2b4;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.6rem;
-  margin-top: 2.25rem;
-  margin-bottom: 0.85rem;
+  font-size: 1.45rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(69, 242, 180, 0.16);
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  text-shadow: 0 0 12px rgba(69, 242, 180, 0.35);
+  text-shadow: 0 0 12px rgba(69, 242, 180, 0.25);
 }
 
 .prose-runtown h3 {
   color: #a5ff5f;
   font-weight: 600;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   margin-top: 1.75rem;
   margin-bottom: 0.65rem;
+}
+
+.prose-runtown hr {
+  border-color: rgba(255, 255, 255, 0.08);
+  margin: 2.25rem 0;
+}
+
+/* Horizontal Media Carousel Strip */
+.media-carousel-track {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(69, 242, 180, 0.3) transparent;
+}
+.media-carousel-track::-webkit-scrollbar {
+  height: 6px;
+}
+.media-carousel-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+.media-carousel-track::-webkit-scrollbar-thumb {
+  background: rgba(69, 242, 180, 0.28);
+  border-radius: 999px;
 }
 
 .prose-runtown p {

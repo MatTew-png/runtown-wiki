@@ -17,8 +17,7 @@ updatedAt: "2026-12-19"
 
 ## 1. 📋 ข้อมูลเบื้องต้น & กลไกสำคัญของ Crystal Job
 
-> [!IMPORTANT]
-> **อัปเดตล่าสุดงานคริสตัล (Patch 1.2.10 – 1.4.15):**
+> **สำคัญ:** **อัปเดตล่าสุดงานคริสตัล (Patch 1.2.10 – 1.4.15):**
 > - **ซื้อ `Panning Tray` ได้ที่ร้านค้าทั่วไป (Patch 1.2.10):** หาซื้อถาดร่อนแร่ได้สะดวกจากร้านค้าทั่วไป
 > - **น้ำหนัก `Crystal Ingot` ลดเหลือ `0.10 กก.` (Patch 1.3.1):** เบามาก พกพาหรือขนส่งได้จำนวนมหาศาล (เดิม 0.20 กก.)
 > - **เพิ่มจุดเก็บรถที่ Crystal Process (Patch 1.3.9):** สามารถเก็บรถที่จุดโพลคริสตัลได้สะดวกขึ้น
@@ -51,8 +50,7 @@ updatedAt: "2026-12-19"
 ## 3. 🧪 การแปรรูปคริสตัล (Crystal Process Recipe)
 เมื่อสะสม Raw Crystal ได้ตามเป้าหมาย ให้นำไปผ่านกระบวนการหลอมขึ้นรูปเป็นแท่งคริสตัล:
 
-> [!IMPORTANT]
-> ### 🔮 สูตรการแปรรูป (Official Recipe):
+> **สำคัญ:** ### 🔮 สูตรการแปรรูป (Official Recipe):
 > ```
 > Raw Crystal x5 + Copper Ingot x3 ➔ Crystal Ingot x1
 > ```
@@ -231,8 +229,7 @@ updatedAt: "2026-12-19"
 | **Raw Crystal (คริสตัลดิบ)** | <img src="/items/icons/transparent/raw_crystal.png" alt="คริสตัลดิบ" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **5 ชิ้น** | 0.50 กก. | **Crystal Ingot (แท่งคริสตัล)** *(0.10 กก.)* | <img src="/items/icons/transparent/crystal_ingot.png" alt="แท่งคริสตัล" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **1 แท่ง** | ⚔️ **วัตถุดิบหลักสำหรับอัปเกรดอาวุธขั้นถัดไป** |
 | **Copper Ingot (ทองแดงแท่ง)** | <img src="/items/icons/transparent/copper_ingot.png" alt="ทองแดงแท่ง" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | **3 แท่ง** | 0.50 กก. | *(ใช้ร่วมในปฏิกิริยาหลอม)* | - | - | ได้จากการหลอมในงานเหมือง (Mining) |
 
-> [!TIP]
-> **การคำนวณสัดส่วนการขนส่งที่คุ้มค่า (Optimal Batch Ratio):**
+> **ทิป:** **การคำนวณสัดส่วนการขนส่งที่คุ้มค่า (Optimal Batch Ratio):**
 > - สัดส่วนที่พอดีเป๊ะ: **Raw Crystal 5 ชิ้น ต่อ Copper Ingot 3 แท่ง**
 > - ตัวอย่างการโพล 10 แท่ง: เตรียม Raw Crystal **50 ชิ้น** (25 กก.) + Copper Ingot **30 แท่ง** (15 กก.) รวมเพียง **40 กก.** ขนใส่รถขนาด 60–120 กก. ไปโพลได้สบายๆ
 

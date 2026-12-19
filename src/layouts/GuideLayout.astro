@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import BrainFatigueMeter from '../components/BrainFatigueMeter.astro';
 import FoodHungerMeter from '../components/FoodHungerMeter.astro';
 import JobEstimator from '../components/JobEstimator.astro';
@@ -76,8 +77,8 @@ const isDualTabJob = Boolean(targetWhiteJob && slug !== 'jobs/white');
     <!-- Left Category Sidebar -->
     <Sidebar currentSlug={slug} />
 
-    <!-- Right Focus Canvas (2-Column Focus Mode) -->
-    <article class="flex-1 py-4 max-w-5xl xl:max-w-6xl min-w-0 space-y-6">
+    <!-- Center Breathable Focus Canvas -->
+    <article class="flex-1 py-6 max-w-3xl xl:max-w-4xl min-w-0 space-y-7">
       
       <!-- Sticky Reading HUD Strip (Top Pinned Bar) -->
       <GuideStickyHUD
@@ -205,17 +206,17 @@ const isDualTabJob = Boolean(targetWhiteJob && slug !== 'jobs/white');
         )}
       </header>
 
-      <!-- Quick Inline TOC Section Jumper -->
+      <!-- Compact Collapsible Quick Jump (Mobile/Tablet only — Desktop uses Right TOC) -->
       {headings && headings.filter(h => h.depth === 2).length > 0 && (
-        <nav class="p-3.5 rounded-xl border border-line bg-card/60 backdrop-blur-md font-mono text-xs space-y-2">
-          <div class="flex items-center justify-between text-textMuted text-[11px]">
+        <details class="xl:hidden rounded-xl border border-line bg-card/60 backdrop-blur-md font-mono text-xs group">
+          <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none list-none text-textMuted text-[11px]">
             <span class="text-mint font-bold flex items-center gap-1.5 uppercase tracking-wider">
               <CyberIcon name="file-text" class="size-3.5 text-mint" />
-              <span>สารบัญด่วนในหน้านี้ (Quick Jump):</span>
+              <span>สารบัญในหน้านี้ ({headings.filter(h => h.depth === 2).length} หัวข้อ)</span>
             </span>
-            <span>{headings.filter(h => h.depth === 2).length} หัวข้อ</span>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="text-textMuted group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="flex flex-wrap gap-2 px-4 pb-3.5 pt-1 border-t border-lineSubtle/60">
             {headings.filter(h => h.depth === 2).map((h) => {
               const isCalcHeading = isDualTabJob && /ราคา|ต้นทุน|กำไร|ความจุ|ค่าเที่ยว|โมเดล|roi|benchmark/i.test(h.text);
               return (
@@ -228,14 +229,12 @@ const isDualTabJob = Boolean(targetWhiteJob && slug !== 'jobs/white');
                   }`}
                   data-tab-hint={isCalcHeading ? 'calc' : 'steps'}
                 >
-                  <span>{isCalcHeading ? '💰' : '📋'}</span>
                   <span>{h.text}</span>
-                  <span class="text-textMuted text-[9px]">➔</span>
                 </a>
               );
             })}
           </div>
-        </nav>
+        </details>
       )}
 
       <!-- Dedicated Interactive HUD Widget by Category -->
@@ -366,6 +365,9 @@ const isDualTabJob = Boolean(targetWhiteJob && slug !== 'jobs/white');
       )}
 
     </article>
+
+    <!-- Right Sticky Table of Contents (Desktop XL) -->
+    <TableOfContents headings={headings} />
 
   </div>
 
@@ -617,6 +619,161 @@ const isDualTabJob = Boolean(targetWhiteJob && slug !== 'jobs/white');
     }, { signal });
   }
 
+  // Progressive Disclosure: Auto-Tabs for Multi-Topic Guides (4+ top-level H2 sections)
+  function initMultiTopicTabs(signal: AbortSignal) {
+    // Skip dual-tab white job guides (they already use initJobTabs)
+    if (document.getElementById('rawSlotSource')) return;
+
+    const prose = document.querySelector('article > .prose-runtown');
+    if (!prose || prose.getAttribute('data-tabs-initialized') === 'true') return;
+
+    const children = Array.from(prose.children);
+    const h2Indices = children
+      .map((el, idx) => (el.tagName === 'H2' ? idx : -1))
+      .filter((idx) => idx !== -1);
+
+    if (h2Indices.length < 4) return;
+    prose.setAttribute('data-tabs-initialized', 'true');
+
+    // Group intro nodes (before first H2) + one section per H2
+    const introNodes = children.slice(0, h2Indices[0]);
+    const sections = h2Indices.map((startIdx, i) => {
+      const endIdx = i + 1 < h2Indices.length ? h2Indices[i + 1] : children.length;
+      const nodes = children.slice(startIdx, endIdx).filter((n) => n.tagName !== 'HR');
+      const h2 = children[startIdx] as HTMLElement;
+      const rawTitle = (h2.textContent || `หัวข้อ ${i + 1}`).trim();
+      const shortTitle = rawTitle.length > 34 ? rawTitle.slice(0, 32) + '…' : rawTitle;
+      const headingIds = nodes
+        .filter((n) => /^H[23]$/.test(n.tagName) && n.id)
+        .map((n) => n.id);
+      return { id: h2.id || `sec-${i}`, title: shortTitle, fullTitle: rawTitle, nodes, headingIds };
+    });
+
+    // Build sleek Tab Navigation Bar
+    const tabNav = document.createElement('div');
+    tabNav.className = 'multi-topic-tabbar sticky top-[4.25rem] z-20 mb-6 p-2 rounded-2xl border border-line bg-[#08100c]/95 backdrop-blur-md shadow-lg space-y-2';
+
+    const tabRow = document.createElement('div');
+    tabRow.className = 'flex flex-wrap items-center gap-1.5 font-mono text-xs';
+
+    const panelsWrapper = document.createElement('div');
+    panelsWrapper.className = 'space-y-6';
+
+    const buttons: HTMLButtonElement[] = [];
+    const panels: HTMLElement[] = [];
+
+    const setActiveTab = (targetIdx: number | 'all') => {
+      buttons.forEach((btn, idx) => {
+        const isAllBtn = idx === sections.length;
+        const isActive = (targetIdx === 'all' && isAllBtn) || targetIdx === idx;
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-xl border border-mint/60 bg-mint/15 text-mint font-bold transition-all cursor-pointer text-[11px] whitespace-nowrap'
+          : 'px-3 py-1.5 rounded-xl border border-lineSubtle/70 bg-card/70 text-slate-300 hover:text-white hover:border-mint/40 transition-all cursor-pointer text-[11px] whitespace-nowrap';
+      });
+      panels.forEach((panel, idx) => {
+        if (targetIdx === 'all' || targetIdx === idx) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    };
+
+    sections.forEach((sec, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = sec.title;
+      btn.title = sec.fullTitle;
+      btn.addEventListener('click', () => {
+        setActiveTab(idx);
+        tabNav.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, { signal });
+      buttons.push(btn);
+      tabRow.appendChild(btn);
+
+      const panel = document.createElement('section');
+      panel.className = 'job-tab-panel space-y-4';
+      panel.setAttribute('data-topic-index', String(idx));
+      sec.nodes.forEach((n) => panel.appendChild(n));
+      panels.push(panel);
+      panelsWrapper.appendChild(panel);
+    });
+
+    // "Show All" toggle button
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.textContent = `แสดงทั้งหมด (${sections.length})`;
+    allBtn.addEventListener('click', () => setActiveTab('all'), { signal });
+    buttons.push(allBtn);
+    tabRow.appendChild(allBtn);
+
+    tabNav.appendChild(tabRow);
+
+    // Re-assemble prose cleanly
+    prose.innerHTML = '';
+    introNodes.forEach((n) => prose.appendChild(n));
+    prose.appendChild(tabNav);
+    prose.appendChild(panelsWrapper);
+
+    // Determine initial tab from URL hash if present
+    const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    const hashTabIdx = hashId ? sections.findIndex((s) => s.id === hashId || s.headingIds.includes(hashId)) : -1;
+    setActiveTab(hashTabIdx >= 0 ? hashTabIdx : 0);
+
+    // Sync Right TOC & anchor clicks with active tab
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetId = decodeURIComponent((link.getAttribute('href') || '').replace(/^#/, ''));
+        const idx = sections.findIndex((s) => s.id === targetId || s.headingIds.includes(targetId));
+        if (idx >= 0) setActiveTab(idx);
+      }, { signal });
+    });
+  }
+
+  // Compact Horizontal Snap Carousel for Multi-Image Galleries
+  function initMediaCarousels(signal: AbortSignal) {
+    document.querySelectorAll('.prose-runtown div.grid').forEach((grid) => {
+      if (grid.getAttribute('data-carousel-ready') === 'true') return;
+      const imgs = Array.from(grid.querySelectorAll('img'));
+      if (imgs.length < 2) return;
+
+      grid.setAttribute('data-carousel-ready', 'true');
+
+      const shell = document.createElement('div');
+      shell.className = 'my-5 p-3.5 rounded-2xl border border-line bg-card/60 space-y-3';
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-between gap-2 font-mono text-[11px] text-textMuted';
+      header.innerHTML = `
+        <span class="text-mint font-bold">📸 ภาพประกอบ (${imgs.length} ภาพ) <span class="text-textMuted font-normal hidden sm:inline">· เลื่อนซ้าย-ขวา หรือคลิกเพื่อขยายใหญ่</span></span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="carousel-prev px-2.5 py-1 rounded-lg border border-line bg-paper hover:border-mint text-slate-300 hover:text-mint transition-colors cursor-pointer" aria-label="ก่อนหน้า">←</button>
+          <button type="button" class="carousel-next px-2.5 py-1 rounded-lg border border-line bg-paper hover:border-mint text-slate-300 hover:text-mint transition-colors cursor-pointer" aria-label="ถัดไป">→</button>
+        </div>
+      `;
+
+      const track = document.createElement('div');
+      track.className = 'media-carousel-track flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 scroll-smooth';
+
+      imgs.forEach((img) => {
+        const card = document.createElement('div');
+        card.className = 'shrink-0 w-[78%] sm:w-[46%] md:w-[38%] snap-start rounded-xl overflow-hidden border border-lineSubtle bg-paper/80 group';
+        img.className = 'w-full h-44 sm:h-48 object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.03]';
+        card.appendChild(img);
+        track.appendChild(card);
+      });
+
+      const prevBtn = header.querySelector('.carousel-prev');
+      const nextBtn = header.querySelector('.carousel-next');
+      prevBtn?.addEventListener('click', () => track.scrollBy({ left: -340, behavior: 'smooth' }), { signal });
+      nextBtn?.addEventListener('click', () => track.scrollBy({ left: 340, behavior: 'smooth' }), { signal });
+
+      shell.appendChild(header);
+      shell.appendChild(track);
+      grid.replaceWith(shell);
+    });
+  }
+
   function initGuidePage() {
     if (guideLayoutAbort) guideLayoutAbort.abort();
     guideLayoutAbort = new AbortController();
@@ -639,6 +796,8 @@ const isDualTabJob = Boolean(targetWhiteJob && slug !== 'jobs/white');
     }
 
     initJobTabs();
+    initMultiTopicTabs(signal);
+    initMediaCarousels(signal);
     setupResponsiveTables();
     initFloatingDock(signal);
   }

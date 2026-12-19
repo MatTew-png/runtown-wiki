@@ -17,8 +17,7 @@ updatedAt: "2026-12-19"
 
 ## 1. 📋 ข้อมูลเบื้องต้น & สิ่งที่ต้องเตรียม
 
-> [!IMPORTANT]
-> **อัปเดตล่าสุดงานฟาร์มข้าว (Patch 1.4.31 – 1.5.13):**
+> **สำคัญ:** **อัปเดตล่าสุดงานฟาร์มข้าว (Patch 1.4.31 – 1.5.13):**
 > - **บังคับย้ายเวิร์ล `[L]` ก่อนเริ่มฟาร์ม (Patch 1.5.13):** ต้องกดปุ่ม **`[L]` ย้ายเวิร์ล** ในพื้นที่ทุ่งนาก่อนจึงจะเริ่มเกี่ยวข้าวได้
 > - **เวลาเก็บเร็วขึ้นเป็น 9 วินาที/ชิ้น (Patch 1.4.31):** ลดลง -1 วินาทีจากเดิม 10 วินาที
 > - **Foreman Whistle (Patch 1.4.5 / 1.4.15):** โพรเสส/แพ็คเร็วขึ้น **50%** และลดความเครียดที่ได้รับ
@@ -233,8 +232,7 @@ updatedAt: "2026-12-19"
 | **ข้าวแปร (Processed Rice)** | <img src="/items/icons/transparent/processed_rice.png" alt="ข้าวแปร" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 0.50 กก. | 5 วิ/ชิ้น | 1:1 | **134 RD** | - | นำไปแพ็คกล่องต่อ |
 | **ข้าวแพ็ค (Packed Rice)** | <img src="/items/icons/transparent/packed_rice.png" alt="ข้าวแพ็ค" class="w-8 h-8 object-contain inline-block drop-shadow" style="image-rendering: -webkit-optimize-contrast;" decoding="async" /> | 1.00 กก. | 5 วิ/2 ชิ้น | 2:1 | **368 RD** | - | จุดรับซื้อข้าว (Rice Selling Point) |
 
-> [!TIP]
-> **การเปรียบเทียบกลยุทธ์การขายข้าว:**
+> **ทิป:** **การเปรียบเทียบกลยุทธ์การขายข้าว:**
 > - ขายดิบให้ระบบ Eco: 2 ชิ้น = `77 RD x 2 = 154 RD`
 > - **ขายดิบให้ผู้เล่น (P2P):** 2 ชิ้น = `100 RD x 2 = 200 RD` (แนะนำสำหรับคนไม่อยากเสียเวลาขับรถลงใต้)
 > - ขายแพ็คกล่องใน Eco: 1 กล่อง = **368 RD** (กำไรสูงสุดต่อต้นทุนวัตถุดิบ)
